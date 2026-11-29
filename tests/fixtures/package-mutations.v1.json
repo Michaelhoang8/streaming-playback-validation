@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "scope": "Deliberate modifications of copied real media packages; semantic gates evaluated with hash verification disabled so a hash mismatch cannot be the sole reason a mutation is killed.",
+  "cases": [
+    {"id": "missing-segment", "expected_code": "segment_exists"},
+    {"id": "wrong-resolution", "expected_code": "resolution"},
+    {"id": "wrong-codecs", "expected_code": "codec"},
+    {"id": "underdeclared-bandwidth", "expected_code": "peak_bandwidth"},
+    {"id": "short-target-duration", "expected_code": "playlist"},
+    {"id": "false-segment-duration", "expected_code": "segment_duration"},
+    {"id": "unaligned-rendition", "expected_code": "alignment"},
+    {"id": "corrupt-segment", "expected_code": "probe"},
+    {"id": "unfinished-playlist", "expected_code": "playlist"},
+    {"id": "traversing-segment-uri", "expected_code": "playlist"},
+    {"id": "nonfinite-duration", "expected_code": "playlist"}
+  ]
+}

@@ -1,0 +1,25 @@
+Big Buck Bunny film excerpt and derived media
+
+(c) copyright 2008, Blender Foundation / www.bigbuckbunny.org
+
+Licensed under Creative Commons Attribution 3.0 Unported:
+https://creativecommons.org/licenses/by/3.0/
+Full legal code is included in ../licenses/CC-BY-3.0.txt.
+
+Source copy: Atmark Techno's public Armadillo-EVA 1500 video sample.
+https://download.atmark-techno.com/sample/movie/big_buck_bunny_720p-5.1ch-3min.mp4
+Source documentation explicitly identifies the film and CC BY 3.0 licence:
+https://manual.atmark-techno.com/armadillo-eva-1500/armadillo-eva-1500_product_manual_ja-1.1.2/ch06.html
+Original publisher licence information:
+https://peach.blender.org/about/
+
+Changes: excerpt source-file time 35.000–59.000 seconds; re-encoded H.264/AAC;
+5.1 audio downmixed to stereo; 720p, 480p and 240p HLS renditions; poster frame.
+Film audio remains part of the audiovisual excerpt. The original film attribution
+remains burned into the source frames. Screenshots and browser recordings contain
+this same attributed film excerpt, alongside the project's original UI.
+
+No endorsement by Blender Foundation, Atmark Techno or Tubi is implied.
+Original project code has a separate MIT licence. Third-party media does not
+become MIT licensed by inclusion in this repository. Blender logos/trademarks
+are not used as this project's branding.

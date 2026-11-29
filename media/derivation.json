@@ -1,0 +1,408 @@
+{
+  "schema_version": 1,
+  "source_manifest_sha256": "573b966eda124f87740e35e6408f6119465c511b291bdc4478008547ac4f2380",
+  "ffmpeg_version": "ffmpeg version 2024-01-04-git-33698ef891-full_build-www.gyan.dev Copyright (c) 2000-2024 the FFmpeg developers",
+  "commands": [
+    [
+      "ffmpeg",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-y",
+      "-ss",
+      "35",
+      "-i",
+      "runtime/source/Big_Buck_Bunny_3min.mp4",
+      "-t",
+      "24",
+      "-map",
+      "0:v:0",
+      "-map",
+      "0:a:0",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "slow",
+      "-crf",
+      "18",
+      "-pix_fmt",
+      "yuv420p",
+      "-r",
+      "24",
+      "-c:a",
+      "aac",
+      "-ac",
+      "2",
+      "-ar",
+      "48000",
+      "-b:a",
+      "128k",
+      "-movflags",
+      "+faststart",
+      "media/excerpt.mp4"
+    ],
+    [
+      "ffmpeg",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-y",
+      "-i",
+      "media/excerpt.mp4",
+      "-frames:v",
+      "1",
+      "media/poster.jpg"
+    ],
+    [
+      "ffmpeg",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-y",
+      "-i",
+      "media/excerpt.mp4",
+      "-map",
+      "0:v:0",
+      "-map",
+      "0:a:0",
+      "-vf",
+      "scale=426:240,setsar=1",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "slow",
+      "-profile:v",
+      "high",
+      "-level:v",
+      "3.1",
+      "-b:v",
+      "300k",
+      "-maxrate",
+      "300k",
+      "-bufsize",
+      "600k",
+      "-r",
+      "24",
+      "-g",
+      "48",
+      "-keyint_min",
+      "48",
+      "-sc_threshold",
+      "0",
+      "-force_key_frames",
+      "expr:gte(t,n_forced*2)",
+      "-pix_fmt",
+      "yuv420p",
+      "-c:a",
+      "aac",
+      "-ac",
+      "2",
+      "-ar",
+      "48000",
+      "-b:a",
+      "96k",
+      "-f",
+      "hls",
+      "-hls_time",
+      "2",
+      "-hls_playlist_type",
+      "vod",
+      "-hls_flags",
+      "independent_segments",
+      "-hls_segment_filename",
+      "media/hls/240p/segment_%03d.ts",
+      "media/hls/240p/index.m3u8"
+    ],
+    [
+      "ffmpeg",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-y",
+      "-i",
+      "media/excerpt.mp4",
+      "-map",
+      "0:v:0",
+      "-map",
+      "0:a:0",
+      "-vf",
+      "scale=854:480,setsar=1",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "slow",
+      "-profile:v",
+      "high",
+      "-level:v",
+      "3.1",
+      "-b:v",
+      "700k",
+      "-maxrate",
+      "700k",
+      "-bufsize",
+      "1400k",
+      "-r",
+      "24",
+      "-g",
+      "48",
+      "-keyint_min",
+      "48",
+      "-sc_threshold",
+      "0",
+      "-force_key_frames",
+      "expr:gte(t,n_forced*2)",
+      "-pix_fmt",
+      "yuv420p",
+      "-c:a",
+      "aac",
+      "-ac",
+      "2",
+      "-ar",
+      "48000",
+      "-b:a",
+      "96k",
+      "-f",
+      "hls",
+      "-hls_time",
+      "2",
+      "-hls_playlist_type",
+      "vod",
+      "-hls_flags",
+      "independent_segments",
+      "-hls_segment_filename",
+      "media/hls/480p/segment_%03d.ts",
+      "media/hls/480p/index.m3u8"
+    ],
+    [
+      "ffmpeg",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-y",
+      "-i",
+      "media/excerpt.mp4",
+      "-map",
+      "0:v:0",
+      "-map",
+      "0:a:0",
+      "-vf",
+      "scale=1280:720,setsar=1",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "slow",
+      "-profile:v",
+      "high",
+      "-level:v",
+      "3.1",
+      "-b:v",
+      "1400k",
+      "-maxrate",
+      "1400k",
+      "-bufsize",
+      "2800k",
+      "-r",
+      "24",
+      "-g",
+      "48",
+      "-keyint_min",
+      "48",
+      "-sc_threshold",
+      "0",
+      "-force_key_frames",
+      "expr:gte(t,n_forced*2)",
+      "-pix_fmt",
+      "yuv420p",
+      "-c:a",
+      "aac",
+      "-ac",
+      "2",
+      "-ar",
+      "48000",
+      "-b:a",
+      "96k",
+      "-f",
+      "hls",
+      "-hls_time",
+      "2",
+      "-hls_playlist_type",
+      "vod",
+      "-hls_flags",
+      "independent_segments",
+      "-hls_segment_filename",
+      "media/hls/720p/segment_%03d.ts",
+      "media/hls/720p/index.m3u8"
+    ]
+  ],
+  "files": {
+    "excerpt.mp4": {
+      "bytes": 7563217,
+      "sha256": "3089aac1e4109b074856b5be5b1689cd8b0b24e30c580fb098a0bdd240226cbf"
+    },
+    "hls/240p/index.m3u8": {
+      "bytes": 537,
+      "sha256": "0239c63c080380dbf74df85a0f5e9aaea230bca805ec60e2fcb0a035721c914c"
+    },
+    "hls/240p/segment_000.ts": {
+      "bytes": 103776,
+      "sha256": "b4ba5159fa44c15dee2f77032de18d341e03d13851b6794503f4d1328a904dd4"
+    },
+    "hls/240p/segment_001.ts": {
+      "bytes": 106596,
+      "sha256": "530fb29f6145641b436c06315cd6431890ed28e7e92af5a34a92b657ad9a57c1"
+    },
+    "hls/240p/segment_002.ts": {
+      "bytes": 101520,
+      "sha256": "5fddb30d2d3c837acc1af890ad2cf2b45b3c56f3f98d0e2c579513996e2604ab"
+    },
+    "hls/240p/segment_003.ts": {
+      "bytes": 124644,
+      "sha256": "e66bf1cfbf415bd1a625570004bbefa3572a388d6262ffbbd466c5770a8b1031"
+    },
+    "hls/240p/segment_004.ts": {
+      "bytes": 119944,
+      "sha256": "98dab8219ac6aa2332edd5de186112ab39620f05c6c409f07f604e774249c17e"
+    },
+    "hls/240p/segment_005.ts": {
+      "bytes": 99640,
+      "sha256": "ded27896c21da753bf2a767a8468d5305b4bd492f125b52620d21cc8bdd9c216"
+    },
+    "hls/240p/segment_006.ts": {
+      "bytes": 106784,
+      "sha256": "845581ad668865b14bb24b4d684e59ba9eac439d4598c6c5219a4ba4276c44b4"
+    },
+    "hls/240p/segment_007.ts": {
+      "bytes": 115244,
+      "sha256": "d372ca00152399e3abfe632e08185d6cccbf289cc04d3a0c39b84d3c8c20b589"
+    },
+    "hls/240p/segment_008.ts": {
+      "bytes": 95128,
+      "sha256": "5952f1961a2bcb01583293e092b02f9ea5931b2f69759f26742bee552ea29bc6"
+    },
+    "hls/240p/segment_009.ts": {
+      "bytes": 113740,
+      "sha256": "1a98549103f3e099de8f6d41ef874b0d633b1354e53ae75c202f07cae6d4d788"
+    },
+    "hls/240p/segment_010.ts": {
+      "bytes": 111296,
+      "sha256": "8aa6d3d5ab3a059ace405c750d8f9e8dfd1f0f3c8683adecb52d0d041c0c1b8c"
+    },
+    "hls/240p/segment_011.ts": {
+      "bytes": 110544,
+      "sha256": "1c01152db88ecd395e4d747092dcf4b1f22442c736c913ec04531d5499610685"
+    },
+    "hls/480p/index.m3u8": {
+      "bytes": 537,
+      "sha256": "0239c63c080380dbf74df85a0f5e9aaea230bca805ec60e2fcb0a035721c914c"
+    },
+    "hls/480p/segment_000.ts": {
+      "bytes": 173900,
+      "sha256": "469f6432ec7a12b17c4914ad81d07c89a8cc1f492c4aa76b1b17c1d9c4ced6ce"
+    },
+    "hls/480p/segment_001.ts": {
+      "bytes": 200784,
+      "sha256": "d643683b14c4443fc19963faf54319f2e0af208d9025b52aaeff42ec76d0e10f"
+    },
+    "hls/480p/segment_002.ts": {
+      "bytes": 202100,
+      "sha256": "a070d3dafc7428f323024f9401cc109872e3020c5061bed7e44a8c05ceb712a3"
+    },
+    "hls/480p/segment_003.ts": {
+      "bytes": 198904,
+      "sha256": "5ea551d1e7ff39107189172d0ae46a6e9c9482ec65039163334b0f06a34bba4d"
+    },
+    "hls/480p/segment_004.ts": {
+      "bytes": 203416,
+      "sha256": "47985f890db624e5f6fc8220407eb582b92da3f94c422a17e4d3a48ce39d12e8"
+    },
+    "hls/480p/segment_005.ts": {
+      "bytes": 200220,
+      "sha256": "20099d9883122737590f5c548ead5276b4e7069ecd7f76c271ecb6866632aba3"
+    },
+    "hls/480p/segment_006.ts": {
+      "bytes": 219772,
+      "sha256": "ddfd5958bd5697c44f8cb87b1ee2e3e3d382b33164344d72e1807723cf0a7a43"
+    },
+    "hls/480p/segment_007.ts": {
+      "bytes": 226352,
+      "sha256": "ac818975080118bd7e4264a6482e03d721c6230e54c582a4d9befafffb10b1e6"
+    },
+    "hls/480p/segment_008.ts": {
+      "bytes": 193452,
+      "sha256": "a3bf15c22dd75126c21ef09edeae47e99007fe8ff4b5997ebcbea518d3a8f073"
+    },
+    "hls/480p/segment_009.ts": {
+      "bytes": 235940,
+      "sha256": "9ea50f51c71324492e56e7178d7ce5b5c52f30a81bc9dbc5acb83c9a4d44df8b"
+    },
+    "hls/480p/segment_010.ts": {
+      "bytes": 214884,
+      "sha256": "f310133afa15c4cace083a22d16ca788a866694783023d7dffb44358e9036236"
+    },
+    "hls/480p/segment_011.ts": {
+      "bytes": 190256,
+      "sha256": "1fa83af9e002f2520844c4e7cccbe30e276e3ed8bd08120fa8b1bf8668d3182a"
+    },
+    "hls/720p/index.m3u8": {
+      "bytes": 537,
+      "sha256": "0239c63c080380dbf74df85a0f5e9aaea230bca805ec60e2fcb0a035721c914c"
+    },
+    "hls/720p/segment_000.ts": {
+      "bytes": 295348,
+      "sha256": "5e7098c5885d2236b411b0b8408edd7434c18f444072124b26723fdd5d7990b0"
+    },
+    "hls/720p/segment_001.ts": {
+      "bytes": 378632,
+      "sha256": "892dc4aceef57bc0cdf17b6d95d8bbc5d08dd68b105712d84722caa59e5d2156"
+    },
+    "hls/720p/segment_002.ts": {
+      "bytes": 372804,
+      "sha256": "276a989ab2430ce22c16b3d33dcf314627cfd715980b613cd298b638b1cfab1c"
+    },
+    "hls/720p/segment_003.ts": {
+      "bytes": 371112,
+      "sha256": "5f4006a4af62de7c27a09f7900e9648a69fedea6bcda264d6c96462f05cf9926"
+    },
+    "hls/720p/segment_004.ts": {
+      "bytes": 371112,
+      "sha256": "0a96264bebbe8c2be27e16de8993642505b0d6ebeb550af5cf0d02d8987fd4fe"
+    },
+    "hls/720p/segment_005.ts": {
+      "bytes": 375812,
+      "sha256": "41bfee98429f2dbd8fd7d981be459132dfd9756e194b3e8b27494ce857dfe35f"
+    },
+    "hls/720p/segment_006.ts": {
+      "bytes": 396492,
+      "sha256": "41432f5acb2d8d9bb3fdfc253c67c558a78007a0f7b55ad0040ddddb7dee566e"
+    },
+    "hls/720p/segment_007.ts": {
+      "bytes": 421496,
+      "sha256": "fdfffc511cc41c4176fcee7ceb14541c6dcec814cd3b4d1f1e7a52805e549920"
+    },
+    "hls/720p/segment_008.ts": {
+      "bytes": 381828,
+      "sha256": "fcc70239f82af255c909e33f2e410fb92e5ba017029a2be3bfc6707ed448a16b"
+    },
+    "hls/720p/segment_009.ts": {
+      "bytes": 434468,
+      "sha256": "ca5e8d9f38d4d065cc768d46297882a3d56bf2527531105a1323d07b0bdc66bd"
+    },
+    "hls/720p/segment_010.ts": {
+      "bytes": 380324,
+      "sha256": "9fd4ac75c640d0cff3f21a0922e3ea996b60daa5ae8cc5c9623fe09f23b7313d"
+    },
+    "hls/720p/segment_011.ts": {
+      "bytes": 303808,
+      "sha256": "965a16557da6d1ddfc87ff054f5f0394ecda6396747839e69cc5694aade1e771"
+    },
+    "hls/master.m3u8": {
+      "bytes": 498,
+      "sha256": "17474dc4dc3e37c7b529aa6b7e22d6a560e4d8fb0ce97c9505691fa9379d0031"
+    },
+    "poster.jpg": {
+      "bytes": 91616,
+      "sha256": "1efee667dbee40b42a96bf5120281273af7ae97dee2323ee577135c481696a19"
+    }
+  },
+  "reproducibility": "Exact committed bytes pinned; rebuilding with another encoder version may produce different hashes."
+}

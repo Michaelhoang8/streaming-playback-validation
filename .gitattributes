@@ -1,0 +1,9 @@
+* text=auto eol=lf
+media/** -text
+evidence/** -text
+licenses/** -text
+web/vendor/** -text
+*.png binary
+*.jpg binary
+*.mp4 binary
+*.ts binary

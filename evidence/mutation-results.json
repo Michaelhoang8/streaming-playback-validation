@@ -1,0 +1,633 @@
+{
+  "schema_version": 1,
+  "baseline_checks": 412,
+  "mutations_detected": 11,
+  "mutations_total": 11,
+  "cases": [
+    {
+      "id": "missing-segment",
+      "expected_code": "segment_exists",
+      "detected": true,
+      "failures": [
+        {
+          "code": "segment_exists",
+          "scope": "480p/segment_002.ts",
+          "passed": false,
+          "observed": false,
+          "expected": true
+        },
+        {
+          "code": "continuity",
+          "scope": "480p:1\u21923",
+          "passed": false,
+          "observed": 1.999999,
+          "expected": "0-second video presentation gap/overlap"
+        },
+        {
+          "code": "alignment",
+          "scope": "480p",
+          "passed": false,
+          "observed": [
+            0.0,
+            0.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          "expected": "All video segment starts match the reference within 10 microseconds"
+        }
+      ]
+    },
+    {
+      "id": "wrong-resolution",
+      "expected_code": "resolution",
+      "detected": true,
+      "failures": [
+        {
+          "code": "resolution",
+          "scope": "480p/segment_000.ts",
+          "passed": false,
+          "observed": "854x480",
+          "expected": "640x360"
+        },
+        {
+          "code": "resolution",
+          "scope": "480p/segment_001.ts",
+          "passed": false,
+          "observed": "854x480",
+          "expected": "640x360"
+        },
+        {
+          "code": "resolution",
+          "scope": "480p/segment_002.ts",
+          "passed": false,
+          "observed": "854x480",
+          "expected": "640x360"
+        },
+        {
+          "code": "resolution",
+          "scope": "480p/segment_003.ts",
+          "passed": false,
+          "observed": "854x480",
+          "expected": "640x360"
+        },
+        {
+          "code": "resolution",
+          "scope": "480p/segment_004.ts",
+          "passed": false,
+          "observed": "854x480",
+          "expected": "640x360"
+        },
+        {
+          "code": "resolution",
+          "scope": "480p/segment_005.ts",
+          "passed": false,
+          "observed": "854x480",
+          "expected": "640x360"
+        },
+        {
+          "code": "resolution",
+          "scope": "480p/segment_006.ts",
+          "passed": false,
+          "observed": "854x480",
+          "expected": "640x360"
+        },
+        {
+          "code": "resolution",
+          "scope": "480p/segment_007.ts",
+          "passed": false,
+          "observed": "854x480",
+          "expected": "640x360"
+        },
+        {
+          "code": "resolution",
+          "scope": "480p/segment_008.ts",
+          "passed": false,
+          "observed": "854x480",
+          "expected": "640x360"
+        },
+        {
+          "code": "resolution",
+          "scope": "480p/segment_009.ts",
+          "passed": false,
+          "observed": "854x480",
+          "expected": "640x360"
+        },
+        {
+          "code": "resolution",
+          "scope": "480p/segment_010.ts",
+          "passed": false,
+          "observed": "854x480",
+          "expected": "640x360"
+        },
+        {
+          "code": "resolution",
+          "scope": "480p/segment_011.ts",
+          "passed": false,
+          "observed": "854x480",
+          "expected": "640x360"
+        }
+      ]
+    },
+    {
+      "id": "wrong-codecs",
+      "expected_code": "codec",
+      "detected": true,
+      "failures": [
+        {
+          "code": "codec",
+          "scope": "240p/segment_000.ts",
+          "passed": false,
+          "observed": {
+            "streams": [
+              "h264",
+              "High",
+              31,
+              "aac",
+              "LC"
+            ],
+            "declaration": "avc1.4d001f,mp4a.40.2"
+          },
+          "expected": {
+            "streams": [
+              "h264",
+              "High",
+              31,
+              "aac",
+              "LC"
+            ],
+            "declaration": "avc1.64001f,mp4a.40.2"
+          }
+        },
+        {
+          "code": "codec",
+          "scope": "240p/segment_001.ts",
+          "passed": false,
+          "observed": {
+            "streams": [
+              "h264",
+              "High",
+              31,
+              "aac",
+              "LC"
+            ],
+            "declaration": "avc1.4d001f,mp4a.40.2"
+          },
+          "expected": {
+            "streams": [
+              "h264",
+              "High",
+              31,
+              "aac",
+              "LC"
+            ],
+            "declaration": "avc1.64001f,mp4a.40.2"
+          }
+        },
+        {
+          "code": "codec",
+          "scope": "240p/segment_002.ts",
+          "passed": false,
+          "observed": {
+            "streams": [
+              "h264",
+              "High",
+              31,
+              "aac",
+              "LC"
+            ],
+            "declaration": "avc1.4d001f,mp4a.40.2"
+          },
+          "expected": {
+            "streams": [
+              "h264",
+              "High",
+              31,
+              "aac",
+              "LC"
+            ],
+            "declaration": "avc1.64001f,mp4a.40.2"
+          }
+        },
+        {
+          "code": "codec",
+          "scope": "240p/segment_003.ts",
+          "passed": false,
+          "observed": {
+            "streams": [
+              "h264",
+              "High",
+              31,
+              "aac",
+              "LC"
+            ],
+            "declaration": "avc1.4d001f,mp4a.40.2"
+          },
+          "expected": {
+            "streams": [
+              "h264",
+              "High",
+              31,
+              "aac",
+              "LC"
+            ],
+            "declaration": "avc1.64001f,mp4a.40.2"
+          }
+        },
+        {
+          "code": "codec",
+          "scope": "240p/segment_004.ts",
+          "passed": false,
+          "observed": {
+            "streams": [
+              "h264",
+              "High",
+              31,
+              "aac",
+              "LC"
+            ],
+            "declaration": "avc1.4d001f,mp4a.40.2"
+          },
+          "expected": {
+            "streams": [
+              "h264",
+              "High",
+              31,
+              "aac",
+              "LC"
+            ],
+            "declaration": "avc1.64001f,mp4a.40.2"
+          }
+        },
+        {
+          "code": "codec",
+          "scope": "240p/segment_005.ts",
+          "passed": false,
+          "observed": {
+            "streams": [
+              "h264",
+              "High",
+              31,
+              "aac",
+              "LC"
+            ],
+            "declaration": "avc1.4d001f,mp4a.40.2"
+          },
+          "expected": {
+            "streams": [
+              "h264",
+              "High",
+              31,
+              "aac",
+              "LC"
+            ],
+            "declaration": "avc1.64001f,mp4a.40.2"
+          }
+        },
+        {
+          "code": "codec",
+          "scope": "240p/segment_006.ts",
+          "passed": false,
+          "observed": {
+            "streams": [
+              "h264",
+              "High",
+              31,
+              "aac",
+              "LC"
+            ],
+            "declaration": "avc1.4d001f,mp4a.40.2"
+          },
+          "expected": {
+            "streams": [
+              "h264",
+              "High",
+              31,
+              "aac",
+              "LC"
+            ],
+            "declaration": "avc1.64001f,mp4a.40.2"
+          }
+        },
+        {
+          "code": "codec",
+          "scope": "240p/segment_007.ts",
+          "passed": false,
+          "observed": {
+            "streams": [
+              "h264",
+              "High",
+              31,
+              "aac",
+              "LC"
+            ],
+            "declaration": "avc1.4d001f,mp4a.40.2"
+          },
+          "expected": {
+            "streams": [
+              "h264",
+              "High",
+              31,
+              "aac",
+              "LC"
+            ],
+            "declaration": "avc1.64001f,mp4a.40.2"
+          }
+        },
+        {
+          "code": "codec",
+          "scope": "240p/segment_008.ts",
+          "passed": false,
+          "observed": {
+            "streams": [
+              "h264",
+              "High",
+              31,
+              "aac",
+              "LC"
+            ],
+            "declaration": "avc1.4d001f,mp4a.40.2"
+          },
+          "expected": {
+            "streams": [
+              "h264",
+              "High",
+              31,
+              "aac",
+              "LC"
+            ],
+            "declaration": "avc1.64001f,mp4a.40.2"
+          }
+        },
+        {
+          "code": "codec",
+          "scope": "240p/segment_009.ts",
+          "passed": false,
+          "observed": {
+            "streams": [
+              "h264",
+              "High",
+              31,
+              "aac",
+              "LC"
+            ],
+            "declaration": "avc1.4d001f,mp4a.40.2"
+          },
+          "expected": {
+            "streams": [
+              "h264",
+              "High",
+              31,
+              "aac",
+              "LC"
+            ],
+            "declaration": "avc1.64001f,mp4a.40.2"
+          }
+        },
+        {
+          "code": "codec",
+          "scope": "240p/segment_010.ts",
+          "passed": false,
+          "observed": {
+            "streams": [
+              "h264",
+              "High",
+              31,
+              "aac",
+              "LC"
+            ],
+            "declaration": "avc1.4d001f,mp4a.40.2"
+          },
+          "expected": {
+            "streams": [
+              "h264",
+              "High",
+              31,
+              "aac",
+              "LC"
+            ],
+            "declaration": "avc1.64001f,mp4a.40.2"
+          }
+        },
+        {
+          "code": "codec",
+          "scope": "240p/segment_011.ts",
+          "passed": false,
+          "observed": {
+            "streams": [
+              "h264",
+              "High",
+              31,
+              "aac",
+              "LC"
+            ],
+            "declaration": "avc1.4d001f,mp4a.40.2"
+          },
+          "expected": {
+            "streams": [
+              "h264",
+              "High",
+              31,
+              "aac",
+              "LC"
+            ],
+            "declaration": "avc1.64001f,mp4a.40.2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "underdeclared-bandwidth",
+      "expected_code": "peak_bandwidth",
+      "detected": true,
+      "failures": [
+        {
+          "code": "peak_bandwidth",
+          "scope": "240p",
+          "passed": false,
+          "observed": 498576,
+          "expected": 1000
+        }
+      ]
+    },
+    {
+      "id": "short-target-duration",
+      "expected_code": "playlist",
+      "detected": true,
+      "failures": [
+        {
+          "code": "playlist",
+          "scope": "480p/index.m3u8",
+          "passed": false,
+          "observed": "EXTINF exceeds target duration",
+          "expected": "Finalized local VOD playlist"
+        }
+      ]
+    },
+    {
+      "id": "false-segment-duration",
+      "expected_code": "segment_duration",
+      "detected": true,
+      "failures": [
+        {
+          "code": "segment_duration",
+          "scope": "480p/segment_000.ts",
+          "passed": false,
+          "observed": 2.000001,
+          "expected": 1.5
+        },
+        {
+          "code": "average_bandwidth",
+          "scope": "480p",
+          "passed": false,
+          "observed": 837440,
+          "expected": 819994
+        }
+      ]
+    },
+    {
+      "id": "unaligned-rendition",
+      "expected_code": "alignment",
+      "detected": true,
+      "failures": [
+        {
+          "code": "continuity",
+          "scope": "480p:1\u21922",
+          "passed": false,
+          "observed": 1.999999,
+          "expected": "0-second video presentation gap/overlap"
+        },
+        {
+          "code": "continuity",
+          "scope": "480p:2\u21923",
+          "passed": false,
+          "observed": -4.000001,
+          "expected": "0-second video presentation gap/overlap"
+        },
+        {
+          "code": "continuity",
+          "scope": "480p:3\u21924",
+          "passed": false,
+          "observed": 1.999999,
+          "expected": "0-second video presentation gap/overlap"
+        },
+        {
+          "code": "alignment",
+          "scope": "480p",
+          "passed": false,
+          "observed": [
+            0.0,
+            0.0,
+            2.0,
+            2.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "expected": "All video segment starts match the reference within 10 microseconds"
+        }
+      ]
+    },
+    {
+      "id": "corrupt-segment",
+      "expected_code": "probe",
+      "detected": true,
+      "failures": [
+        {
+          "code": "probe",
+          "scope": "480p/segment_002.ts",
+          "passed": false,
+          "observed": "C:\\Users\\monst\\AppData\\Local\\Temp\\playback-mutation-qykgp2_7\\hls\\480p\\segment_002.ts: Invalid data found when processing input\n",
+          "expected": "Readable H.264/AAC segment"
+        },
+        {
+          "code": "continuity",
+          "scope": "480p:1\u21923",
+          "passed": false,
+          "observed": 1.999999,
+          "expected": "0-second video presentation gap/overlap"
+        },
+        {
+          "code": "average_bandwidth",
+          "scope": "480p",
+          "passed": false,
+          "observed": 752874,
+          "expected": 819994
+        },
+        {
+          "code": "alignment",
+          "scope": "480p",
+          "passed": false,
+          "observed": [
+            0.0,
+            0.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          "expected": "All video segment starts match the reference within 10 microseconds"
+        }
+      ]
+    },
+    {
+      "id": "unfinished-playlist",
+      "expected_code": "playlist",
+      "detected": true,
+      "failures": [
+        {
+          "code": "playlist",
+          "scope": "480p/index.m3u8",
+          "passed": false,
+          "observed": "Only finalized VOD playlists are accepted",
+          "expected": "Finalized local VOD playlist"
+        }
+      ]
+    },
+    {
+      "id": "traversing-segment-uri",
+      "expected_code": "playlist",
+      "detected": true,
+      "failures": [
+        {
+          "code": "playlist",
+          "scope": "480p/index.m3u8",
+          "passed": false,
+          "observed": "Unsafe local URI: '../../source.json'",
+          "expected": "Finalized local VOD playlist"
+        }
+      ]
+    },
+    {
+      "id": "nonfinite-duration",
+      "expected_code": "playlist",
+      "detected": true,
+      "failures": [
+        {
+          "code": "playlist",
+          "scope": "480p/index.m3u8",
+          "passed": false,
+          "observed": "Segment duration must be finite and positive",
+          "expected": "Finalized local VOD playlist"
+        }
+      ]
+    }
+  ],
+  "scope": "Deliberate modifications of copied real media packages; semantic gates evaluated with hash verification disabled so a hash mismatch cannot be the sole reason a mutation is killed."
+}

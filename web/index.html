@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Playback qualification</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/vendor/hls.min.js" defer></script>
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="wordmark" href="/" aria-label="Playback qualification home"
+        ><span class="mark">▷</span> FRAME / QA</a
+      >
+      <span class="top-label">LOCAL HLS ORIGIN</span>
+      <span id="connection" class="connection"><i></i> Ready</span>
+    </header>
+    <main>
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">MEDIA ENGINEERING / RELEASE 01</p>
+          <h1>Playback qualification</h1>
+        </div>
+        <a href="#package" class="text-link">Package evidence</a>
+      </div>
+      <div class="workspace">
+        <section class="viewer" aria-label="Video playback">
+          <div class="video-frame">
+            <video
+              id="video"
+              poster="/poster.jpg"
+              muted
+              playsinline
+              preload="none"
+              aria-label="Big Buck Bunny test excerpt"
+            ></video>
+            <div class="video-tag">
+              BIG BUCK BUNNY <span>35–59s EXCERPT</span>
+            </div>
+            <div id="video-state" class="video-state">Ready to test</div>
+          </div>
+          <div class="transport">
+            <button
+              id="pause"
+              class="icon-button"
+              aria-label="Pause or resume playback"
+              disabled
+            >
+              Ⅱ
+            </button>
+            <span id="media-time" class="mono">00:00 / 00:24</span>
+            <div class="progress-track">
+              <div id="buffer-progress"></div>
+              <div id="play-progress"></div>
+            </div>
+            <span id="quality" class="mono quality">—</span>
+            <button id="audio" class="icon-button" aria-label="Enable audio">
+              ♪
+            </button>
+          </div>
+          <div class="viewer-caption">
+            <span>H.264 / AAC · 24 fps · 2s segments</span
+            ><span id="frame-count">0 frames decoded</span>
+          </div>
+          <p class="attribution">
+            © 2008 Blender Foundation /
+            <a href="https://www.bigbuckbunny.org/">bigbuckbunny.org</a> ·
+            <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>
+            · cropped in time, transcoded &amp; stereo downmixed
+          </p>
+        </section>
+        <aside class="test-panel" aria-label="Experiment controls">
+          <div class="panel-heading"><h2>Test conditions</h2></div>
+          <label for="scenario">Origin scenario</label>
+          <select id="scenario">
+            <option value="baseline">01 / Clean playback</option>
+            <option value="transient404">02 / One segment returns 404</option>
+            <option value="delay">03 / Delayed segment</option>
+            <option value="persistent404">
+              04 / Persistent segment outage
+            </option>
+          </select>
+          <div class="two-fields">
+            <div>
+              <label for="rendition">Start rendition</label
+              ><select id="rendition">
+                <option value="1">480p</option>
+                <option value="0">240p</option>
+                <option value="2">720p</option>
+                <option value="-1">Automatic</option>
+              </select>
+            </div>
+            <div>
+              <label for="segment">Target segment</label
+              ><select id="segment">
+                <option value="2">02 / 4–6s</option>
+                <option value="1">01 / 2–4s</option>
+                <option value="4">04 / 8–10s</option>
+              </select>
+            </div>
+          </div>
+          <div id="delay-control" hidden>
+            <label for="delay">Delay (milliseconds)</label
+            ><input
+              id="delay"
+              type="number"
+              min="100"
+              max="6000"
+              step="100"
+              value="5500"
+            />
+          </div>
+          <p id="scenario-description" class="condition-note">
+            No faults. Every segment request must succeed and playback must
+            reach the end.
+          </p>
+          <button id="run" class="primary">Run qualification</button>
+          <button id="stop" class="secondary" disabled>Stop run</button>
+          <div class="measurements">
+            <div>
+              <span>First playback</span><strong id="startup">—</strong>
+            </div>
+            <div><span>Buffer ahead</span><strong id="buffer">—</strong></div>
+            <div>
+              <span>Player status</span><strong id="status">Idle</strong>
+            </div>
+          </div>
+          <p class="scope-note">
+            Actual browser playback on a loopback origin. Faults affect this run
+            only. No CDN or device-farm simulation.
+          </p>
+        </aside>
+      </div>
+
+      <section class="trace-section" aria-labelledby="trace-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">REQUEST EVIDENCE</p>
+            <h2 id="trace-title">Segment delivery</h2>
+          </div>
+          <div class="trace-legend">
+            <span><i class="ok-dot"></i>200</span
+            ><span><i class="bad-dot"></i>404</span
+            ><span><i class="delay-dot"></i>Delayed</span>
+          </div>
+        </div>
+        <div class="trace-meta">
+          <span id="request-summary"
+            >Run a test to inspect actual origin requests.</span
+          ><span>Origin monotonic clock · milliseconds</span>
+        </div>
+        <div id="waterfall" class="waterfall">
+          <div class="trace-empty">
+            <span>00</span>
+            <div class="empty-line"></div>
+            <span>24s</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="results-grid">
+        <section class="gate-panel" aria-labelledby="gates-title">
+          <div class="section-heading">
+            <h2 id="gates-title">Release gates</h2>
+            <span id="verdict" class="verdict neutral">Not run</span>
+          </div>
+          <p id="recovery" class="recovery">
+            Qualification requires measured playback completion and decoded
+            frames.
+          </p>
+          <div id="gates" class="gate-list">
+            <p class="empty">Results appear when the run finishes.</p>
+          </div>
+          <button id="export" class="text-button" disabled>
+            Export full evidence JSON
+          </button>
+        </section>
+        <section class="events-panel" aria-labelledby="events-title">
+          <div class="section-heading">
+            <h2 id="events-title">Player events</h2>
+            <span class="subtle">Player clock · milliseconds</span>
+          </div>
+          <div id="events" class="events">
+            <p class="empty">Waiting for a playback session.</p>
+          </div>
+        </section>
+      </div>
+
+      <section
+        class="package-section"
+        id="package"
+        aria-labelledby="package-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">OFFLINE VALIDATION</p>
+            <h2 id="package-title">The packaged asset</h2>
+          </div>
+          <span id="package-verdict" class="verdict neutral">Loading</span>
+        </div>
+        <div
+          class="package-table"
+          role="table"
+          aria-label="Rendition validation"
+        >
+          <div class="package-row table-head" role="row">
+            <span>Rendition</span><span>Segments</span><span>Duration</span
+            ><span>Measured peak</span><span>Alignment</span>
+          </div>
+          <div id="renditions"></div>
+        </div>
+        <p class="scope-note">
+          Pinned media hashes, first-packet keyframes, presentation boundaries,
+          declared codecs, bitrate budgets and independent FFmpeg decode. These
+          are local VOD release checks, not a universal HLS conformance suite.
+        </p>
+      </section>
+
+      <section class="archive-section" aria-labelledby="archive-title">
+        <div class="section-heading">
+          <h2 id="archive-title">Recorded experiments</h2>
+          <span class="subtle">Committed browser evidence</span>
+        </div>
+        <div id="examples" class="examples">
+          <p class="empty">No recorded experiments yet.</p>
+        </div>
+      </section>
+      <footer>
+        <span>Source file 00:35.000 → 00:59.000 · CC BY 3.0</span
+        ><span
+          >hls.js <span id="hls-version"></span> · 3 renditions · 36
+          segments</span
+        >
+      </footer>
+    </main>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

@@ -1,0 +1,4280 @@
+{
+  "schema_version": 1,
+  "verdict": "pass",
+  "checks": [
+    {
+      "code": "integrity",
+      "scope": "excerpt.mp4",
+      "passed": true,
+      "observed": "3089aac1e4109b074856b5be5b1689cd8b0b24e30c580fb098a0bdd240226cbf",
+      "expected": "3089aac1e4109b074856b5be5b1689cd8b0b24e30c580fb098a0bdd240226cbf"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/240p/index.m3u8",
+      "passed": true,
+      "observed": "0239c63c080380dbf74df85a0f5e9aaea230bca805ec60e2fcb0a035721c914c",
+      "expected": "0239c63c080380dbf74df85a0f5e9aaea230bca805ec60e2fcb0a035721c914c"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/240p/segment_000.ts",
+      "passed": true,
+      "observed": "b4ba5159fa44c15dee2f77032de18d341e03d13851b6794503f4d1328a904dd4",
+      "expected": "b4ba5159fa44c15dee2f77032de18d341e03d13851b6794503f4d1328a904dd4"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/240p/segment_001.ts",
+      "passed": true,
+      "observed": "530fb29f6145641b436c06315cd6431890ed28e7e92af5a34a92b657ad9a57c1",
+      "expected": "530fb29f6145641b436c06315cd6431890ed28e7e92af5a34a92b657ad9a57c1"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/240p/segment_002.ts",
+      "passed": true,
+      "observed": "5fddb30d2d3c837acc1af890ad2cf2b45b3c56f3f98d0e2c579513996e2604ab",
+      "expected": "5fddb30d2d3c837acc1af890ad2cf2b45b3c56f3f98d0e2c579513996e2604ab"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/240p/segment_003.ts",
+      "passed": true,
+      "observed": "e66bf1cfbf415bd1a625570004bbefa3572a388d6262ffbbd466c5770a8b1031",
+      "expected": "e66bf1cfbf415bd1a625570004bbefa3572a388d6262ffbbd466c5770a8b1031"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/240p/segment_004.ts",
+      "passed": true,
+      "observed": "98dab8219ac6aa2332edd5de186112ab39620f05c6c409f07f604e774249c17e",
+      "expected": "98dab8219ac6aa2332edd5de186112ab39620f05c6c409f07f604e774249c17e"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/240p/segment_005.ts",
+      "passed": true,
+      "observed": "ded27896c21da753bf2a767a8468d5305b4bd492f125b52620d21cc8bdd9c216",
+      "expected": "ded27896c21da753bf2a767a8468d5305b4bd492f125b52620d21cc8bdd9c216"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/240p/segment_006.ts",
+      "passed": true,
+      "observed": "845581ad668865b14bb24b4d684e59ba9eac439d4598c6c5219a4ba4276c44b4",
+      "expected": "845581ad668865b14bb24b4d684e59ba9eac439d4598c6c5219a4ba4276c44b4"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/240p/segment_007.ts",
+      "passed": true,
+      "observed": "d372ca00152399e3abfe632e08185d6cccbf289cc04d3a0c39b84d3c8c20b589",
+      "expected": "d372ca00152399e3abfe632e08185d6cccbf289cc04d3a0c39b84d3c8c20b589"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/240p/segment_008.ts",
+      "passed": true,
+      "observed": "5952f1961a2bcb01583293e092b02f9ea5931b2f69759f26742bee552ea29bc6",
+      "expected": "5952f1961a2bcb01583293e092b02f9ea5931b2f69759f26742bee552ea29bc6"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/240p/segment_009.ts",
+      "passed": true,
+      "observed": "1a98549103f3e099de8f6d41ef874b0d633b1354e53ae75c202f07cae6d4d788",
+      "expected": "1a98549103f3e099de8f6d41ef874b0d633b1354e53ae75c202f07cae6d4d788"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/240p/segment_010.ts",
+      "passed": true,
+      "observed": "8aa6d3d5ab3a059ace405c750d8f9e8dfd1f0f3c8683adecb52d0d041c0c1b8c",
+      "expected": "8aa6d3d5ab3a059ace405c750d8f9e8dfd1f0f3c8683adecb52d0d041c0c1b8c"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/240p/segment_011.ts",
+      "passed": true,
+      "observed": "1c01152db88ecd395e4d747092dcf4b1f22442c736c913ec04531d5499610685",
+      "expected": "1c01152db88ecd395e4d747092dcf4b1f22442c736c913ec04531d5499610685"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/480p/index.m3u8",
+      "passed": true,
+      "observed": "0239c63c080380dbf74df85a0f5e9aaea230bca805ec60e2fcb0a035721c914c",
+      "expected": "0239c63c080380dbf74df85a0f5e9aaea230bca805ec60e2fcb0a035721c914c"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/480p/segment_000.ts",
+      "passed": true,
+      "observed": "469f6432ec7a12b17c4914ad81d07c89a8cc1f492c4aa76b1b17c1d9c4ced6ce",
+      "expected": "469f6432ec7a12b17c4914ad81d07c89a8cc1f492c4aa76b1b17c1d9c4ced6ce"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/480p/segment_001.ts",
+      "passed": true,
+      "observed": "d643683b14c4443fc19963faf54319f2e0af208d9025b52aaeff42ec76d0e10f",
+      "expected": "d643683b14c4443fc19963faf54319f2e0af208d9025b52aaeff42ec76d0e10f"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/480p/segment_002.ts",
+      "passed": true,
+      "observed": "a070d3dafc7428f323024f9401cc109872e3020c5061bed7e44a8c05ceb712a3",
+      "expected": "a070d3dafc7428f323024f9401cc109872e3020c5061bed7e44a8c05ceb712a3"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/480p/segment_003.ts",
+      "passed": true,
+      "observed": "5ea551d1e7ff39107189172d0ae46a6e9c9482ec65039163334b0f06a34bba4d",
+      "expected": "5ea551d1e7ff39107189172d0ae46a6e9c9482ec65039163334b0f06a34bba4d"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/480p/segment_004.ts",
+      "passed": true,
+      "observed": "47985f890db624e5f6fc8220407eb582b92da3f94c422a17e4d3a48ce39d12e8",
+      "expected": "47985f890db624e5f6fc8220407eb582b92da3f94c422a17e4d3a48ce39d12e8"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/480p/segment_005.ts",
+      "passed": true,
+      "observed": "20099d9883122737590f5c548ead5276b4e7069ecd7f76c271ecb6866632aba3",
+      "expected": "20099d9883122737590f5c548ead5276b4e7069ecd7f76c271ecb6866632aba3"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/480p/segment_006.ts",
+      "passed": true,
+      "observed": "ddfd5958bd5697c44f8cb87b1ee2e3e3d382b33164344d72e1807723cf0a7a43",
+      "expected": "ddfd5958bd5697c44f8cb87b1ee2e3e3d382b33164344d72e1807723cf0a7a43"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/480p/segment_007.ts",
+      "passed": true,
+      "observed": "ac818975080118bd7e4264a6482e03d721c6230e54c582a4d9befafffb10b1e6",
+      "expected": "ac818975080118bd7e4264a6482e03d721c6230e54c582a4d9befafffb10b1e6"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/480p/segment_008.ts",
+      "passed": true,
+      "observed": "a3bf15c22dd75126c21ef09edeae47e99007fe8ff4b5997ebcbea518d3a8f073",
+      "expected": "a3bf15c22dd75126c21ef09edeae47e99007fe8ff4b5997ebcbea518d3a8f073"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/480p/segment_009.ts",
+      "passed": true,
+      "observed": "9ea50f51c71324492e56e7178d7ce5b5c52f30a81bc9dbc5acb83c9a4d44df8b",
+      "expected": "9ea50f51c71324492e56e7178d7ce5b5c52f30a81bc9dbc5acb83c9a4d44df8b"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/480p/segment_010.ts",
+      "passed": true,
+      "observed": "f310133afa15c4cace083a22d16ca788a866694783023d7dffb44358e9036236",
+      "expected": "f310133afa15c4cace083a22d16ca788a866694783023d7dffb44358e9036236"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/480p/segment_011.ts",
+      "passed": true,
+      "observed": "1fa83af9e002f2520844c4e7cccbe30e276e3ed8bd08120fa8b1bf8668d3182a",
+      "expected": "1fa83af9e002f2520844c4e7cccbe30e276e3ed8bd08120fa8b1bf8668d3182a"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/720p/index.m3u8",
+      "passed": true,
+      "observed": "0239c63c080380dbf74df85a0f5e9aaea230bca805ec60e2fcb0a035721c914c",
+      "expected": "0239c63c080380dbf74df85a0f5e9aaea230bca805ec60e2fcb0a035721c914c"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/720p/segment_000.ts",
+      "passed": true,
+      "observed": "5e7098c5885d2236b411b0b8408edd7434c18f444072124b26723fdd5d7990b0",
+      "expected": "5e7098c5885d2236b411b0b8408edd7434c18f444072124b26723fdd5d7990b0"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/720p/segment_001.ts",
+      "passed": true,
+      "observed": "892dc4aceef57bc0cdf17b6d95d8bbc5d08dd68b105712d84722caa59e5d2156",
+      "expected": "892dc4aceef57bc0cdf17b6d95d8bbc5d08dd68b105712d84722caa59e5d2156"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/720p/segment_002.ts",
+      "passed": true,
+      "observed": "276a989ab2430ce22c16b3d33dcf314627cfd715980b613cd298b638b1cfab1c",
+      "expected": "276a989ab2430ce22c16b3d33dcf314627cfd715980b613cd298b638b1cfab1c"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/720p/segment_003.ts",
+      "passed": true,
+      "observed": "5f4006a4af62de7c27a09f7900e9648a69fedea6bcda264d6c96462f05cf9926",
+      "expected": "5f4006a4af62de7c27a09f7900e9648a69fedea6bcda264d6c96462f05cf9926"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/720p/segment_004.ts",
+      "passed": true,
+      "observed": "0a96264bebbe8c2be27e16de8993642505b0d6ebeb550af5cf0d02d8987fd4fe",
+      "expected": "0a96264bebbe8c2be27e16de8993642505b0d6ebeb550af5cf0d02d8987fd4fe"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/720p/segment_005.ts",
+      "passed": true,
+      "observed": "41bfee98429f2dbd8fd7d981be459132dfd9756e194b3e8b27494ce857dfe35f",
+      "expected": "41bfee98429f2dbd8fd7d981be459132dfd9756e194b3e8b27494ce857dfe35f"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/720p/segment_006.ts",
+      "passed": true,
+      "observed": "41432f5acb2d8d9bb3fdfc253c67c558a78007a0f7b55ad0040ddddb7dee566e",
+      "expected": "41432f5acb2d8d9bb3fdfc253c67c558a78007a0f7b55ad0040ddddb7dee566e"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/720p/segment_007.ts",
+      "passed": true,
+      "observed": "fdfffc511cc41c4176fcee7ceb14541c6dcec814cd3b4d1f1e7a52805e549920",
+      "expected": "fdfffc511cc41c4176fcee7ceb14541c6dcec814cd3b4d1f1e7a52805e549920"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/720p/segment_008.ts",
+      "passed": true,
+      "observed": "fcc70239f82af255c909e33f2e410fb92e5ba017029a2be3bfc6707ed448a16b",
+      "expected": "fcc70239f82af255c909e33f2e410fb92e5ba017029a2be3bfc6707ed448a16b"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/720p/segment_009.ts",
+      "passed": true,
+      "observed": "ca5e8d9f38d4d065cc768d46297882a3d56bf2527531105a1323d07b0bdc66bd",
+      "expected": "ca5e8d9f38d4d065cc768d46297882a3d56bf2527531105a1323d07b0bdc66bd"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/720p/segment_010.ts",
+      "passed": true,
+      "observed": "9fd4ac75c640d0cff3f21a0922e3ea996b60daa5ae8cc5c9623fe09f23b7313d",
+      "expected": "9fd4ac75c640d0cff3f21a0922e3ea996b60daa5ae8cc5c9623fe09f23b7313d"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/720p/segment_011.ts",
+      "passed": true,
+      "observed": "965a16557da6d1ddfc87ff054f5f0394ecda6396747839e69cc5694aade1e771",
+      "expected": "965a16557da6d1ddfc87ff054f5f0394ecda6396747839e69cc5694aade1e771"
+    },
+    {
+      "code": "integrity",
+      "scope": "hls/master.m3u8",
+      "passed": true,
+      "observed": "17474dc4dc3e37c7b529aa6b7e22d6a560e4d8fb0ce97c9505691fa9379d0031",
+      "expected": "17474dc4dc3e37c7b529aa6b7e22d6a560e4d8fb0ce97c9505691fa9379d0031"
+    },
+    {
+      "code": "integrity",
+      "scope": "poster.jpg",
+      "passed": true,
+      "observed": "1efee667dbee40b42a96bf5120281273af7ae97dee2323ee577135c481696a19",
+      "expected": "1efee667dbee40b42a96bf5120281273af7ae97dee2323ee577135c481696a19"
+    },
+    {
+      "code": "source_manifest",
+      "scope": "source.json",
+      "passed": true,
+      "observed": "573b966eda124f87740e35e6408f6119465c511b291bdc4478008547ac4f2380",
+      "expected": "573b966eda124f87740e35e6408f6119465c511b291bdc4478008547ac4f2380"
+    },
+    {
+      "code": "variant_count",
+      "scope": "master.m3u8",
+      "passed": true,
+      "observed": 3,
+      "expected": 3
+    },
+    {
+      "code": "segment_count",
+      "scope": "240p",
+      "passed": true,
+      "observed": 12,
+      "expected": 12
+    },
+    {
+      "code": "segment_exists",
+      "scope": "240p/segment_000.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "240p/segment_000.ts",
+      "passed": true,
+      "observed": "426x240",
+      "expected": "426x240"
+    },
+    {
+      "code": "codec",
+      "scope": "240p/segment_000.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "240p/segment_000.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "240p/segment_000.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "240p/segment_000.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "240p/segment_000.ts",
+      "passed": true,
+      "observed": [
+        1.4,
+        3.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "240p/segment_000.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "240p/segment_000.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "segment_exists",
+      "scope": "240p/segment_001.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "240p/segment_001.ts",
+      "passed": true,
+      "observed": "426x240",
+      "expected": "426x240"
+    },
+    {
+      "code": "codec",
+      "scope": "240p/segment_001.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "240p/segment_001.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "240p/segment_001.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "240p/segment_001.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "240p/segment_001.ts",
+      "passed": true,
+      "observed": [
+        3.4,
+        5.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "240p/segment_001.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "240p/segment_001.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "segment_exists",
+      "scope": "240p/segment_002.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "240p/segment_002.ts",
+      "passed": true,
+      "observed": "426x240",
+      "expected": "426x240"
+    },
+    {
+      "code": "codec",
+      "scope": "240p/segment_002.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "240p/segment_002.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "240p/segment_002.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "240p/segment_002.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "240p/segment_002.ts",
+      "passed": true,
+      "observed": [
+        5.4,
+        7.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "240p/segment_002.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "240p/segment_002.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "segment_exists",
+      "scope": "240p/segment_003.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "240p/segment_003.ts",
+      "passed": true,
+      "observed": "426x240",
+      "expected": "426x240"
+    },
+    {
+      "code": "codec",
+      "scope": "240p/segment_003.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "240p/segment_003.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "240p/segment_003.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "240p/segment_003.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "240p/segment_003.ts",
+      "passed": true,
+      "observed": [
+        7.4,
+        9.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "240p/segment_003.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "240p/segment_003.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "segment_exists",
+      "scope": "240p/segment_004.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "240p/segment_004.ts",
+      "passed": true,
+      "observed": "426x240",
+      "expected": "426x240"
+    },
+    {
+      "code": "codec",
+      "scope": "240p/segment_004.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "240p/segment_004.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "240p/segment_004.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "240p/segment_004.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "240p/segment_004.ts",
+      "passed": true,
+      "observed": [
+        9.4,
+        11.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "240p/segment_004.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "240p/segment_004.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "segment_exists",
+      "scope": "240p/segment_005.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "240p/segment_005.ts",
+      "passed": true,
+      "observed": "426x240",
+      "expected": "426x240"
+    },
+    {
+      "code": "codec",
+      "scope": "240p/segment_005.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "240p/segment_005.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "240p/segment_005.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "240p/segment_005.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "240p/segment_005.ts",
+      "passed": true,
+      "observed": [
+        11.4,
+        13.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "240p/segment_005.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "240p/segment_005.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "segment_exists",
+      "scope": "240p/segment_006.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "240p/segment_006.ts",
+      "passed": true,
+      "observed": "426x240",
+      "expected": "426x240"
+    },
+    {
+      "code": "codec",
+      "scope": "240p/segment_006.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "240p/segment_006.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "240p/segment_006.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "240p/segment_006.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "240p/segment_006.ts",
+      "passed": true,
+      "observed": [
+        13.4,
+        15.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "240p/segment_006.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "240p/segment_006.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "segment_exists",
+      "scope": "240p/segment_007.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "240p/segment_007.ts",
+      "passed": true,
+      "observed": "426x240",
+      "expected": "426x240"
+    },
+    {
+      "code": "codec",
+      "scope": "240p/segment_007.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "240p/segment_007.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "240p/segment_007.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "240p/segment_007.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "240p/segment_007.ts",
+      "passed": true,
+      "observed": [
+        15.4,
+        17.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "240p/segment_007.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "240p/segment_007.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "segment_exists",
+      "scope": "240p/segment_008.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "240p/segment_008.ts",
+      "passed": true,
+      "observed": "426x240",
+      "expected": "426x240"
+    },
+    {
+      "code": "codec",
+      "scope": "240p/segment_008.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "240p/segment_008.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "240p/segment_008.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "240p/segment_008.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "240p/segment_008.ts",
+      "passed": true,
+      "observed": [
+        17.4,
+        19.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "240p/segment_008.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "240p/segment_008.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "segment_exists",
+      "scope": "240p/segment_009.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "240p/segment_009.ts",
+      "passed": true,
+      "observed": "426x240",
+      "expected": "426x240"
+    },
+    {
+      "code": "codec",
+      "scope": "240p/segment_009.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "240p/segment_009.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "240p/segment_009.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "240p/segment_009.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "240p/segment_009.ts",
+      "passed": true,
+      "observed": [
+        19.4,
+        21.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "240p/segment_009.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "240p/segment_009.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "segment_exists",
+      "scope": "240p/segment_010.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "240p/segment_010.ts",
+      "passed": true,
+      "observed": "426x240",
+      "expected": "426x240"
+    },
+    {
+      "code": "codec",
+      "scope": "240p/segment_010.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "240p/segment_010.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "240p/segment_010.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "240p/segment_010.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "240p/segment_010.ts",
+      "passed": true,
+      "observed": [
+        21.4,
+        23.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "240p/segment_010.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "240p/segment_010.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "segment_exists",
+      "scope": "240p/segment_011.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "240p/segment_011.ts",
+      "passed": true,
+      "observed": "426x240",
+      "expected": "426x240"
+    },
+    {
+      "code": "codec",
+      "scope": "240p/segment_011.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "240p/segment_011.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "240p/segment_011.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "240p/segment_011.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "240p/segment_011.ts",
+      "passed": true,
+      "observed": [
+        23.4,
+        25.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "240p/segment_011.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "240p/segment_011.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "continuity",
+      "scope": "240p:0\u21921",
+      "passed": true,
+      "observed": -1e-06,
+      "expected": "0-second video presentation gap/overlap"
+    },
+    {
+      "code": "continuity",
+      "scope": "240p:1\u21922",
+      "passed": true,
+      "observed": -1e-06,
+      "expected": "0-second video presentation gap/overlap"
+    },
+    {
+      "code": "continuity",
+      "scope": "240p:2\u21923",
+      "passed": true,
+      "observed": -1e-06,
+      "expected": "0-second video presentation gap/overlap"
+    },
+    {
+      "code": "continuity",
+      "scope": "240p:3\u21924",
+      "passed": true,
+      "observed": -1e-06,
+      "expected": "0-second video presentation gap/overlap"
+    },
+    {
+      "code": "continuity",
+      "scope": "240p:4\u21925",
+      "passed": true,
+      "observed": -1e-06,
+      "expected": "0-second video presentation gap/overlap"
+    },
+    {
+      "code": "continuity",
+      "scope": "240p:5\u21926",
+      "passed": true,
+      "observed": -1e-06,
+      "expected": "0-second video presentation gap/overlap"
+    },
+    {
+      "code": "continuity",
+      "scope": "240p:6\u21927",
+      "passed": true,
+      "observed": -1e-06,
+      "expected": "0-second video presentation gap/overlap"
+    },
+    {
+      "code": "continuity",
+      "scope": "240p:7\u21928",
+      "passed": true,
+      "observed": -1e-06,
+      "expected": "0-second video presentation gap/overlap"
+    },
+    {
+      "code": "continuity",
+      "scope": "240p:8\u21929",
+      "passed": true,
+      "observed": -1e-06,
+      "expected": "0-second video presentation gap/overlap"
+    },
+    {
+      "code": "continuity",
+      "scope": "240p:9\u219210",
+      "passed": true,
+      "observed": -1e-06,
+      "expected": "0-second video presentation gap/overlap"
+    },
+    {
+      "code": "continuity",
+      "scope": "240p:10\u219211",
+      "passed": true,
+      "observed": -1e-06,
+      "expected": "0-second video presentation gap/overlap"
+    },
+    {
+      "code": "peak_bandwidth",
+      "scope": "240p",
+      "passed": true,
+      "observed": 498576,
+      "expected": 548434
+    },
+    {
+      "code": "average_bandwidth",
+      "scope": "240p",
+      "passed": true,
+      "observed": 436286,
+      "expected": 436286
+    },
+    {
+      "code": "segment_count",
+      "scope": "480p",
+      "passed": true,
+      "observed": 12,
+      "expected": 12
+    },
+    {
+      "code": "segment_exists",
+      "scope": "480p/segment_000.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "480p/segment_000.ts",
+      "passed": true,
+      "observed": "854x480",
+      "expected": "854x480"
+    },
+    {
+      "code": "codec",
+      "scope": "480p/segment_000.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "480p/segment_000.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "480p/segment_000.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "480p/segment_000.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "480p/segment_000.ts",
+      "passed": true,
+      "observed": [
+        1.4,
+        3.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "480p/segment_000.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "480p/segment_000.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "segment_exists",
+      "scope": "480p/segment_001.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "480p/segment_001.ts",
+      "passed": true,
+      "observed": "854x480",
+      "expected": "854x480"
+    },
+    {
+      "code": "codec",
+      "scope": "480p/segment_001.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "480p/segment_001.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "480p/segment_001.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "480p/segment_001.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "480p/segment_001.ts",
+      "passed": true,
+      "observed": [
+        3.4,
+        5.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "480p/segment_001.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "480p/segment_001.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "segment_exists",
+      "scope": "480p/segment_002.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "480p/segment_002.ts",
+      "passed": true,
+      "observed": "854x480",
+      "expected": "854x480"
+    },
+    {
+      "code": "codec",
+      "scope": "480p/segment_002.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "480p/segment_002.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "480p/segment_002.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "480p/segment_002.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "480p/segment_002.ts",
+      "passed": true,
+      "observed": [
+        5.4,
+        7.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "480p/segment_002.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "480p/segment_002.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "segment_exists",
+      "scope": "480p/segment_003.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "480p/segment_003.ts",
+      "passed": true,
+      "observed": "854x480",
+      "expected": "854x480"
+    },
+    {
+      "code": "codec",
+      "scope": "480p/segment_003.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "480p/segment_003.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "480p/segment_003.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "480p/segment_003.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "480p/segment_003.ts",
+      "passed": true,
+      "observed": [
+        7.4,
+        9.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "480p/segment_003.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "480p/segment_003.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "segment_exists",
+      "scope": "480p/segment_004.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "480p/segment_004.ts",
+      "passed": true,
+      "observed": "854x480",
+      "expected": "854x480"
+    },
+    {
+      "code": "codec",
+      "scope": "480p/segment_004.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "480p/segment_004.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "480p/segment_004.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "480p/segment_004.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "480p/segment_004.ts",
+      "passed": true,
+      "observed": [
+        9.4,
+        11.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "480p/segment_004.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "480p/segment_004.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "segment_exists",
+      "scope": "480p/segment_005.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "480p/segment_005.ts",
+      "passed": true,
+      "observed": "854x480",
+      "expected": "854x480"
+    },
+    {
+      "code": "codec",
+      "scope": "480p/segment_005.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "480p/segment_005.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "480p/segment_005.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "480p/segment_005.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "480p/segment_005.ts",
+      "passed": true,
+      "observed": [
+        11.4,
+        13.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "480p/segment_005.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "480p/segment_005.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "segment_exists",
+      "scope": "480p/segment_006.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "480p/segment_006.ts",
+      "passed": true,
+      "observed": "854x480",
+      "expected": "854x480"
+    },
+    {
+      "code": "codec",
+      "scope": "480p/segment_006.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "480p/segment_006.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "480p/segment_006.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "480p/segment_006.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "480p/segment_006.ts",
+      "passed": true,
+      "observed": [
+        13.4,
+        15.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "480p/segment_006.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "480p/segment_006.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "segment_exists",
+      "scope": "480p/segment_007.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "480p/segment_007.ts",
+      "passed": true,
+      "observed": "854x480",
+      "expected": "854x480"
+    },
+    {
+      "code": "codec",
+      "scope": "480p/segment_007.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "480p/segment_007.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "480p/segment_007.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "480p/segment_007.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "480p/segment_007.ts",
+      "passed": true,
+      "observed": [
+        15.4,
+        17.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "480p/segment_007.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "480p/segment_007.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "segment_exists",
+      "scope": "480p/segment_008.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "480p/segment_008.ts",
+      "passed": true,
+      "observed": "854x480",
+      "expected": "854x480"
+    },
+    {
+      "code": "codec",
+      "scope": "480p/segment_008.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "480p/segment_008.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "480p/segment_008.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "480p/segment_008.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "480p/segment_008.ts",
+      "passed": true,
+      "observed": [
+        17.4,
+        19.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "480p/segment_008.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "480p/segment_008.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "segment_exists",
+      "scope": "480p/segment_009.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "480p/segment_009.ts",
+      "passed": true,
+      "observed": "854x480",
+      "expected": "854x480"
+    },
+    {
+      "code": "codec",
+      "scope": "480p/segment_009.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "480p/segment_009.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "480p/segment_009.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "480p/segment_009.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "480p/segment_009.ts",
+      "passed": true,
+      "observed": [
+        19.4,
+        21.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "480p/segment_009.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "480p/segment_009.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "segment_exists",
+      "scope": "480p/segment_010.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "480p/segment_010.ts",
+      "passed": true,
+      "observed": "854x480",
+      "expected": "854x480"
+    },
+    {
+      "code": "codec",
+      "scope": "480p/segment_010.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "480p/segment_010.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "480p/segment_010.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "480p/segment_010.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "480p/segment_010.ts",
+      "passed": true,
+      "observed": [
+        21.4,
+        23.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "480p/segment_010.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "480p/segment_010.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "segment_exists",
+      "scope": "480p/segment_011.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "480p/segment_011.ts",
+      "passed": true,
+      "observed": "854x480",
+      "expected": "854x480"
+    },
+    {
+      "code": "codec",
+      "scope": "480p/segment_011.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "480p/segment_011.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "480p/segment_011.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "480p/segment_011.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "480p/segment_011.ts",
+      "passed": true,
+      "observed": [
+        23.4,
+        25.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "480p/segment_011.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "480p/segment_011.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "continuity",
+      "scope": "480p:0\u21921",
+      "passed": true,
+      "observed": -1e-06,
+      "expected": "0-second video presentation gap/overlap"
+    },
+    {
+      "code": "continuity",
+      "scope": "480p:1\u21922",
+      "passed": true,
+      "observed": -1e-06,
+      "expected": "0-second video presentation gap/overlap"
+    },
+    {
+      "code": "continuity",
+      "scope": "480p:2\u21923",
+      "passed": true,
+      "observed": -1e-06,
+      "expected": "0-second video presentation gap/overlap"
+    },
+    {
+      "code": "continuity",
+      "scope": "480p:3\u21924",
+      "passed": true,
+      "observed": -1e-06,
+      "expected": "0-second video presentation gap/overlap"
+    },
+    {
+      "code": "continuity",
+      "scope": "480p:4\u21925",
+      "passed": true,
+      "observed": -1e-06,
+      "expected": "0-second video presentation gap/overlap"
+    },
+    {
+      "code": "continuity",
+      "scope": "480p:5\u21926",
+      "passed": true,
+      "observed": -1e-06,
+      "expected": "0-second video presentation gap/overlap"
+    },
+    {
+      "code": "continuity",
+      "scope": "480p:6\u21927",
+      "passed": true,
+      "observed": -1e-06,
+      "expected": "0-second video presentation gap/overlap"
+    },
+    {
+      "code": "continuity",
+      "scope": "480p:7\u21928",
+      "passed": true,
+      "observed": -1e-06,
+      "expected": "0-second video presentation gap/overlap"
+    },
+    {
+      "code": "continuity",
+      "scope": "480p:8\u21929",
+      "passed": true,
+      "observed": -1e-06,
+      "expected": "0-second video presentation gap/overlap"
+    },
+    {
+      "code": "continuity",
+      "scope": "480p:9\u219210",
+      "passed": true,
+      "observed": -1e-06,
+      "expected": "0-second video presentation gap/overlap"
+    },
+    {
+      "code": "continuity",
+      "scope": "480p:10\u219211",
+      "passed": true,
+      "observed": -1e-06,
+      "expected": "0-second video presentation gap/overlap"
+    },
+    {
+      "code": "peak_bandwidth",
+      "scope": "480p",
+      "passed": true,
+      "observed": 943760,
+      "expected": 1038137
+    },
+    {
+      "code": "average_bandwidth",
+      "scope": "480p",
+      "passed": true,
+      "observed": 819994,
+      "expected": 819994
+    },
+    {
+      "code": "segment_count",
+      "scope": "720p",
+      "passed": true,
+      "observed": 12,
+      "expected": 12
+    },
+    {
+      "code": "segment_exists",
+      "scope": "720p/segment_000.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "720p/segment_000.ts",
+      "passed": true,
+      "observed": "1280x720",
+      "expected": "1280x720"
+    },
+    {
+      "code": "codec",
+      "scope": "720p/segment_000.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "720p/segment_000.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "720p/segment_000.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "720p/segment_000.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "720p/segment_000.ts",
+      "passed": true,
+      "observed": [
+        1.4,
+        3.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "720p/segment_000.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "720p/segment_000.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "segment_exists",
+      "scope": "720p/segment_001.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "720p/segment_001.ts",
+      "passed": true,
+      "observed": "1280x720",
+      "expected": "1280x720"
+    },
+    {
+      "code": "codec",
+      "scope": "720p/segment_001.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "720p/segment_001.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "720p/segment_001.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "720p/segment_001.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "720p/segment_001.ts",
+      "passed": true,
+      "observed": [
+        3.4,
+        5.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "720p/segment_001.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "720p/segment_001.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "segment_exists",
+      "scope": "720p/segment_002.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "720p/segment_002.ts",
+      "passed": true,
+      "observed": "1280x720",
+      "expected": "1280x720"
+    },
+    {
+      "code": "codec",
+      "scope": "720p/segment_002.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "720p/segment_002.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "720p/segment_002.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "720p/segment_002.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "720p/segment_002.ts",
+      "passed": true,
+      "observed": [
+        5.4,
+        7.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "720p/segment_002.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "720p/segment_002.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "segment_exists",
+      "scope": "720p/segment_003.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "720p/segment_003.ts",
+      "passed": true,
+      "observed": "1280x720",
+      "expected": "1280x720"
+    },
+    {
+      "code": "codec",
+      "scope": "720p/segment_003.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "720p/segment_003.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "720p/segment_003.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "720p/segment_003.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "720p/segment_003.ts",
+      "passed": true,
+      "observed": [
+        7.4,
+        9.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "720p/segment_003.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "720p/segment_003.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "segment_exists",
+      "scope": "720p/segment_004.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "720p/segment_004.ts",
+      "passed": true,
+      "observed": "1280x720",
+      "expected": "1280x720"
+    },
+    {
+      "code": "codec",
+      "scope": "720p/segment_004.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "720p/segment_004.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "720p/segment_004.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "720p/segment_004.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "720p/segment_004.ts",
+      "passed": true,
+      "observed": [
+        9.4,
+        11.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "720p/segment_004.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "720p/segment_004.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "segment_exists",
+      "scope": "720p/segment_005.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "720p/segment_005.ts",
+      "passed": true,
+      "observed": "1280x720",
+      "expected": "1280x720"
+    },
+    {
+      "code": "codec",
+      "scope": "720p/segment_005.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "720p/segment_005.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "720p/segment_005.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "720p/segment_005.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "720p/segment_005.ts",
+      "passed": true,
+      "observed": [
+        11.4,
+        13.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "720p/segment_005.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "720p/segment_005.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "segment_exists",
+      "scope": "720p/segment_006.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "720p/segment_006.ts",
+      "passed": true,
+      "observed": "1280x720",
+      "expected": "1280x720"
+    },
+    {
+      "code": "codec",
+      "scope": "720p/segment_006.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "720p/segment_006.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "720p/segment_006.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "720p/segment_006.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "720p/segment_006.ts",
+      "passed": true,
+      "observed": [
+        13.4,
+        15.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "720p/segment_006.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "720p/segment_006.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "segment_exists",
+      "scope": "720p/segment_007.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "720p/segment_007.ts",
+      "passed": true,
+      "observed": "1280x720",
+      "expected": "1280x720"
+    },
+    {
+      "code": "codec",
+      "scope": "720p/segment_007.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "720p/segment_007.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "720p/segment_007.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "720p/segment_007.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "720p/segment_007.ts",
+      "passed": true,
+      "observed": [
+        15.4,
+        17.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "720p/segment_007.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "720p/segment_007.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "segment_exists",
+      "scope": "720p/segment_008.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "720p/segment_008.ts",
+      "passed": true,
+      "observed": "1280x720",
+      "expected": "1280x720"
+    },
+    {
+      "code": "codec",
+      "scope": "720p/segment_008.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "720p/segment_008.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "720p/segment_008.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "720p/segment_008.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "720p/segment_008.ts",
+      "passed": true,
+      "observed": [
+        17.4,
+        19.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "720p/segment_008.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "720p/segment_008.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "segment_exists",
+      "scope": "720p/segment_009.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "720p/segment_009.ts",
+      "passed": true,
+      "observed": "1280x720",
+      "expected": "1280x720"
+    },
+    {
+      "code": "codec",
+      "scope": "720p/segment_009.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "720p/segment_009.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "720p/segment_009.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "720p/segment_009.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "720p/segment_009.ts",
+      "passed": true,
+      "observed": [
+        19.4,
+        21.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "720p/segment_009.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "720p/segment_009.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "segment_exists",
+      "scope": "720p/segment_010.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "720p/segment_010.ts",
+      "passed": true,
+      "observed": "1280x720",
+      "expected": "1280x720"
+    },
+    {
+      "code": "codec",
+      "scope": "720p/segment_010.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "720p/segment_010.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "720p/segment_010.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "720p/segment_010.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "720p/segment_010.ts",
+      "passed": true,
+      "observed": [
+        21.4,
+        23.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "720p/segment_010.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "720p/segment_010.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "segment_exists",
+      "scope": "720p/segment_011.ts",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "code": "resolution",
+      "scope": "720p/segment_011.ts",
+      "passed": true,
+      "observed": "1280x720",
+      "expected": "1280x720"
+    },
+    {
+      "code": "codec",
+      "scope": "720p/segment_011.ts",
+      "passed": true,
+      "observed": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      },
+      "expected": {
+        "streams": [
+          "h264",
+          "High",
+          31,
+          "aac",
+          "LC"
+        ],
+        "declaration": "avc1.64001f,mp4a.40.2"
+      }
+    },
+    {
+      "code": "audio",
+      "scope": "720p/segment_011.ts",
+      "passed": true,
+      "observed": [
+        "48000",
+        2
+      ],
+      "expected": [
+        "48000",
+        2
+      ]
+    },
+    {
+      "code": "frame_rate",
+      "scope": "720p/segment_011.ts",
+      "passed": true,
+      "observed": 24.0,
+      "expected": "24.000"
+    },
+    {
+      "code": "keyframe",
+      "scope": "720p/segment_011.ts",
+      "passed": true,
+      "observed": "K__",
+      "expected": "First video packet is keyframe"
+    },
+    {
+      "code": "decode_order",
+      "scope": "720p/segment_011.ts",
+      "passed": true,
+      "observed": [
+        23.4,
+        25.358333
+      ],
+      "expected": "Strictly increasing DTS; PTS may reorder for B frames"
+    },
+    {
+      "code": "segment_duration",
+      "scope": "720p/segment_011.ts",
+      "passed": true,
+      "observed": 2.000001,
+      "expected": 2.0
+    },
+    {
+      "code": "decode",
+      "scope": "720p/segment_011.ts",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "expected": "Independent video + audio decode without errors"
+    },
+    {
+      "code": "continuity",
+      "scope": "720p:0\u21921",
+      "passed": true,
+      "observed": -1e-06,
+      "expected": "0-second video presentation gap/overlap"
+    },
+    {
+      "code": "continuity",
+      "scope": "720p:1\u21922",
+      "passed": true,
+      "observed": -1e-06,
+      "expected": "0-second video presentation gap/overlap"
+    },
+    {
+      "code": "continuity",
+      "scope": "720p:2\u21923",
+      "passed": true,
+      "observed": -1e-06,
+      "expected": "0-second video presentation gap/overlap"
+    },
+    {
+      "code": "continuity",
+      "scope": "720p:3\u21924",
+      "passed": true,
+      "observed": -1e-06,
+      "expected": "0-second video presentation gap/overlap"
+    },
+    {
+      "code": "continuity",
+      "scope": "720p:4\u21925",
+      "passed": true,
+      "observed": -1e-06,
+      "expected": "0-second video presentation gap/overlap"
+    },
+    {
+      "code": "continuity",
+      "scope": "720p:5\u21926",
+      "passed": true,
+      "observed": -1e-06,
+      "expected": "0-second video presentation gap/overlap"
+    },
+    {
+      "code": "continuity",
+      "scope": "720p:6\u21927",
+      "passed": true,
+      "observed": -1e-06,
+      "expected": "0-second video presentation gap/overlap"
+    },
+    {
+      "code": "continuity",
+      "scope": "720p:7\u21928",
+      "passed": true,
+      "observed": -1e-06,
+      "expected": "0-second video presentation gap/overlap"
+    },
+    {
+      "code": "continuity",
+      "scope": "720p:8\u21929",
+      "passed": true,
+      "observed": -1e-06,
+      "expected": "0-second video presentation gap/overlap"
+    },
+    {
+      "code": "continuity",
+      "scope": "720p:9\u219210",
+      "passed": true,
+      "observed": -1e-06,
+      "expected": "0-second video presentation gap/overlap"
+    },
+    {
+      "code": "continuity",
+      "scope": "720p:10\u219211",
+      "passed": true,
+      "observed": -1e-06,
+      "expected": "0-second video presentation gap/overlap"
+    },
+    {
+      "code": "peak_bandwidth",
+      "scope": "720p",
+      "passed": true,
+      "observed": 1737872,
+      "expected": 1911660
+    },
+    {
+      "code": "average_bandwidth",
+      "scope": "720p",
+      "passed": true,
+      "observed": 1494412,
+      "expected": 1494412
+    },
+    {
+      "code": "alignment",
+      "scope": "480p",
+      "passed": true,
+      "observed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected": "All video segment starts match the reference within 10 microseconds"
+    },
+    {
+      "code": "alignment",
+      "scope": "720p",
+      "passed": true,
+      "observed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected": "All video segment starts match the reference within 10 microseconds"
+    }
+  ],
+  "renditions": [
+    {
+      "name": "240p",
+      "resolution": "426x240",
+      "segments": [
+        {
+          "index": 0,
+          "start": 1.483333,
+          "end": 3.4833339999999997,
+          "duration": 2.000001,
+          "sha256": "b4ba5159fa44c15dee2f77032de18d341e03d13851b6794503f4d1328a904dd4"
+        },
+        {
+          "index": 1,
+          "start": 3.483333,
+          "end": 5.483334,
+          "duration": 2.000001,
+          "sha256": "530fb29f6145641b436c06315cd6431890ed28e7e92af5a34a92b657ad9a57c1"
+        },
+        {
+          "index": 2,
+          "start": 5.483333,
+          "end": 7.483334,
+          "duration": 2.000001,
+          "sha256": "5fddb30d2d3c837acc1af890ad2cf2b45b3c56f3f98d0e2c579513996e2604ab"
+        },
+        {
+          "index": 3,
+          "start": 7.483333,
+          "end": 9.483334000000001,
+          "duration": 2.000001,
+          "sha256": "e66bf1cfbf415bd1a625570004bbefa3572a388d6262ffbbd466c5770a8b1031"
+        },
+        {
+          "index": 4,
+          "start": 9.483333,
+          "end": 11.483334000000001,
+          "duration": 2.000001,
+          "sha256": "98dab8219ac6aa2332edd5de186112ab39620f05c6c409f07f604e774249c17e"
+        },
+        {
+          "index": 5,
+          "start": 11.483333,
+          "end": 13.483334000000001,
+          "duration": 2.000001,
+          "sha256": "ded27896c21da753bf2a767a8468d5305b4bd492f125b52620d21cc8bdd9c216"
+        },
+        {
+          "index": 6,
+          "start": 13.483333,
+          "end": 15.483334000000001,
+          "duration": 2.000001,
+          "sha256": "845581ad668865b14bb24b4d684e59ba9eac439d4598c6c5219a4ba4276c44b4"
+        },
+        {
+          "index": 7,
+          "start": 15.483333,
+          "end": 17.483334,
+          "duration": 2.000001,
+          "sha256": "d372ca00152399e3abfe632e08185d6cccbf289cc04d3a0c39b84d3c8c20b589"
+        },
+        {
+          "index": 8,
+          "start": 17.483333,
+          "end": 19.483334,
+          "duration": 2.000001,
+          "sha256": "5952f1961a2bcb01583293e092b02f9ea5931b2f69759f26742bee552ea29bc6"
+        },
+        {
+          "index": 9,
+          "start": 19.483333,
+          "end": 21.483334,
+          "duration": 2.000001,
+          "sha256": "1a98549103f3e099de8f6d41ef874b0d633b1354e53ae75c202f07cae6d4d788"
+        },
+        {
+          "index": 10,
+          "start": 21.483333,
+          "end": 23.483334,
+          "duration": 2.000001,
+          "sha256": "8aa6d3d5ab3a059ace405c750d8f9e8dfd1f0f3c8683adecb52d0d041c0c1b8c"
+        },
+        {
+          "index": 11,
+          "start": 23.483333,
+          "end": 25.483334,
+          "duration": 2.000001,
+          "sha256": "1c01152db88ecd395e4d747092dcf4b1f22442c736c913ec04531d5499610685"
+        }
+      ],
+      "peak_bits_per_second": 498576,
+      "average_bits_per_second": 436286,
+      "duration": 24.0
+    },
+    {
+      "name": "480p",
+      "resolution": "854x480",
+      "segments": [
+        {
+          "index": 0,
+          "start": 1.483333,
+          "end": 3.4833339999999997,
+          "duration": 2.000001,
+          "sha256": "469f6432ec7a12b17c4914ad81d07c89a8cc1f492c4aa76b1b17c1d9c4ced6ce"
+        },
+        {
+          "index": 1,
+          "start": 3.483333,
+          "end": 5.483334,
+          "duration": 2.000001,
+          "sha256": "d643683b14c4443fc19963faf54319f2e0af208d9025b52aaeff42ec76d0e10f"
+        },
+        {
+          "index": 2,
+          "start": 5.483333,
+          "end": 7.483334,
+          "duration": 2.000001,
+          "sha256": "a070d3dafc7428f323024f9401cc109872e3020c5061bed7e44a8c05ceb712a3"
+        },
+        {
+          "index": 3,
+          "start": 7.483333,
+          "end": 9.483334000000001,
+          "duration": 2.000001,
+          "sha256": "5ea551d1e7ff39107189172d0ae46a6e9c9482ec65039163334b0f06a34bba4d"
+        },
+        {
+          "index": 4,
+          "start": 9.483333,
+          "end": 11.483334000000001,
+          "duration": 2.000001,
+          "sha256": "47985f890db624e5f6fc8220407eb582b92da3f94c422a17e4d3a48ce39d12e8"
+        },
+        {
+          "index": 5,
+          "start": 11.483333,
+          "end": 13.483334000000001,
+          "duration": 2.000001,
+          "sha256": "20099d9883122737590f5c548ead5276b4e7069ecd7f76c271ecb6866632aba3"
+        },
+        {
+          "index": 6,
+          "start": 13.483333,
+          "end": 15.483334000000001,
+          "duration": 2.000001,
+          "sha256": "ddfd5958bd5697c44f8cb87b1ee2e3e3d382b33164344d72e1807723cf0a7a43"
+        },
+        {
+          "index": 7,
+          "start": 15.483333,
+          "end": 17.483334,
+          "duration": 2.000001,
+          "sha256": "ac818975080118bd7e4264a6482e03d721c6230e54c582a4d9befafffb10b1e6"
+        },
+        {
+          "index": 8,
+          "start": 17.483333,
+          "end": 19.483334,
+          "duration": 2.000001,
+          "sha256": "a3bf15c22dd75126c21ef09edeae47e99007fe8ff4b5997ebcbea518d3a8f073"
+        },
+        {
+          "index": 9,
+          "start": 19.483333,
+          "end": 21.483334,
+          "duration": 2.000001,
+          "sha256": "9ea50f51c71324492e56e7178d7ce5b5c52f30a81bc9dbc5acb83c9a4d44df8b"
+        },
+        {
+          "index": 10,
+          "start": 21.483333,
+          "end": 23.483334,
+          "duration": 2.000001,
+          "sha256": "f310133afa15c4cace083a22d16ca788a866694783023d7dffb44358e9036236"
+        },
+        {
+          "index": 11,
+          "start": 23.483333,
+          "end": 25.483334,
+          "duration": 2.000001,
+          "sha256": "1fa83af9e002f2520844c4e7cccbe30e276e3ed8bd08120fa8b1bf8668d3182a"
+        }
+      ],
+      "peak_bits_per_second": 943760,
+      "average_bits_per_second": 819994,
+      "duration": 24.0
+    },
+    {
+      "name": "720p",
+      "resolution": "1280x720",
+      "segments": [
+        {
+          "index": 0,
+          "start": 1.483333,
+          "end": 3.4833339999999997,
+          "duration": 2.000001,
+          "sha256": "5e7098c5885d2236b411b0b8408edd7434c18f444072124b26723fdd5d7990b0"
+        },
+        {
+          "index": 1,
+          "start": 3.483333,
+          "end": 5.483334,
+          "duration": 2.000001,
+          "sha256": "892dc4aceef57bc0cdf17b6d95d8bbc5d08dd68b105712d84722caa59e5d2156"
+        },
+        {
+          "index": 2,
+          "start": 5.483333,
+          "end": 7.483334,
+          "duration": 2.000001,
+          "sha256": "276a989ab2430ce22c16b3d33dcf314627cfd715980b613cd298b638b1cfab1c"
+        },
+        {
+          "index": 3,
+          "start": 7.483333,
+          "end": 9.483334000000001,
+          "duration": 2.000001,
+          "sha256": "5f4006a4af62de7c27a09f7900e9648a69fedea6bcda264d6c96462f05cf9926"
+        },
+        {
+          "index": 4,
+          "start": 9.483333,
+          "end": 11.483334000000001,
+          "duration": 2.000001,
+          "sha256": "0a96264bebbe8c2be27e16de8993642505b0d6ebeb550af5cf0d02d8987fd4fe"
+        },
+        {
+          "index": 5,
+          "start": 11.483333,
+          "end": 13.483334000000001,
+          "duration": 2.000001,
+          "sha256": "41bfee98429f2dbd8fd7d981be459132dfd9756e194b3e8b27494ce857dfe35f"
+        },
+        {
+          "index": 6,
+          "start": 13.483333,
+          "end": 15.483334000000001,
+          "duration": 2.000001,
+          "sha256": "41432f5acb2d8d9bb3fdfc253c67c558a78007a0f7b55ad0040ddddb7dee566e"
+        },
+        {
+          "index": 7,
+          "start": 15.483333,
+          "end": 17.483334,
+          "duration": 2.000001,
+          "sha256": "fdfffc511cc41c4176fcee7ceb14541c6dcec814cd3b4d1f1e7a52805e549920"
+        },
+        {
+          "index": 8,
+          "start": 17.483333,
+          "end": 19.483334,
+          "duration": 2.000001,
+          "sha256": "fcc70239f82af255c909e33f2e410fb92e5ba017029a2be3bfc6707ed448a16b"
+        },
+        {
+          "index": 9,
+          "start": 19.483333,
+          "end": 21.483334,
+          "duration": 2.000001,
+          "sha256": "ca5e8d9f38d4d065cc768d46297882a3d56bf2527531105a1323d07b0bdc66bd"
+        },
+        {
+          "index": 10,
+          "start": 21.483333,
+          "end": 23.483334,
+          "duration": 2.000001,
+          "sha256": "9fd4ac75c640d0cff3f21a0922e3ea996b60daa5ae8cc5c9623fe09f23b7313d"
+        },
+        {
+          "index": 11,
+          "start": 23.483333,
+          "end": 25.483334,
+          "duration": 2.000001,
+          "sha256": "965a16557da6d1ddfc87ff054f5f0394ecda6396747839e69cc5694aade1e771"
+        }
+      ],
+      "peak_bits_per_second": 1737872,
+      "average_bits_per_second": 1494412,
+      "duration": 24.0
+    }
+  ],
+  "check_count": 412,
+  "failed_count": 0,
+  "measured_at": "2026-11-29T04:04:50.651870+00:00"
+}

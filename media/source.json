@@ -1,0 +1,16 @@
+{
+  "url": "https://download.atmark-techno.com/sample/movie/big_buck_bunny_720p-5.1ch-3min.mp4",
+  "source_page": "https://manual.atmark-techno.com/armadillo-eva-1500/armadillo-eva-1500_product_manual_ja-1.1.2/ch06.html",
+  "publisher_license": "https://peach.blender.org/about/",
+  "license": "CC-BY-3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "attribution": "(c) copyright 2008, Blender Foundation / www.bigbuckbunny.org",
+  "verified_on": "2026-11-29",
+  "bytes": 38298339,
+  "sha1": "ca818fb3cb2b468dd21e21eb3ece12755a51b978",
+  "sha256": "0a64278ea2a156b163398f39e7ceea2e47c3dc1671ad375698d3a56bf684da34",
+  "original_ignored": true,
+  "excerpt_start_seconds": 35,
+  "excerpt_duration_seconds": 24,
+  "changes": "24-second excerpt at source-file 35.000-59.000s; H.264/AAC transcode with 5.1-to-stereo downmix, three HLS renditions and poster frame; attribution retained"
+}

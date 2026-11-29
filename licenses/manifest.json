@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "verified_on": "2026-11-29",
+  "files": {
+    "licenses/CC-BY-3.0.txt": {
+      "source": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/CC-BY-3.0.txt",
+      "license": "CC-BY-3.0 legal code",
+      "sha256": "e6bc9e9c474700b708f568bac9e5a8a9bcb2b1dad53442f5ba449fcb848b8e76",
+      "bytes": 19467
+    },
+    "licenses/hls.js-Apache-2.0.txt": {
+      "source": "npm:hls.js@1.7.4/LICENSE",
+      "license": "Apache-2.0",
+      "sha256": "ca8773cf798c7ed997d4dd7c8e23c348699f8d5b7462636694cc14de6cda12db",
+      "bytes": 1338
+    },
+    "web/vendor/hls.min.js": {
+      "source": "npm:hls.js@1.7.4/dist/hls.min.js",
+      "license": "Apache-2.0",
+      "sha256": "cfc70cc9e9fc63d071919e087670abc760c8fd1bc889b88588026e4d22193bbe",
+      "bytes": 623915
+    },
+    "media/NOTICE.txt": {
+      "source": "Project attribution notice, linked to verified publisher/source terms",
+      "license": "CC-BY-3.0 media attribution",
+      "sha256": "a4615a3500b1a17e6990b118199e2a9391103184df0b088027549d63fb018e4d",
+      "bytes": 1345
+    },
+    "licenses/Apache-2.0.txt": {
+      "source": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/Apache-2.0.txt",
+      "license": "Apache-2.0 legal code",
+      "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+      "bytes": 10280
+    }
+  }
+}
