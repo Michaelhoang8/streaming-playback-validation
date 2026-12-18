@@ -4,8 +4,6 @@ An actual HLS package and browser qualification suite: three video renditions, i
 
 ![Real browser playback with live origin telemetry](evidence/screenshots/playback.png)
 
-Built around the technical responsibilities in [Tubi Canada's Senior QA Automation Engineer posting](docs/job-source.md). This is an independent portfolio project and a senior stretch reference, not employer work.
-
 ## What is implemented
 
 - **Real licensed film media.** A 24-second Big Buck Bunny excerpt from a publicly documented Atmark Techno sample; original and derived hashes, exact timestamp selection, transformations and attribution are recorded.
@@ -68,7 +66,7 @@ Keep the local origin running for the browser command. CI installs tooling on Ub
 
 ## Engineering details
 
-[Architecture and threat model](docs/architecture.md) · [Source and licence notes](docs/source-notes.md) · [Interview guide](docs/interview-guide.md) · [Role mapping](docs/job-source.md) · [Capture descriptions](evidence/README.md)
+[Architecture and threat model](docs/architecture.md) · [Source and licence notes](docs/source-notes.md) · [Capture descriptions](evidence/README.md)
 
 The origin and browser have separate monotonic clocks. Recovery joins matching media segments, rendition paths and byte counts; it does not subtract unrelated clocks. B-frame presentation timestamps are handled separately from decode order. Mutation checks disable hash verification so semantic defects must be caught by the corresponding media gate.
 
