@@ -5,20 +5,45 @@ const $ = (selector) => document.querySelector(selector);
 const video = $("#video");
 const descriptions = {
   baseline:
-    "No faults. Every segment request must succeed and playback must reach the end.",
+    "Every piece should arrive first time and the film should reach the end.",
   transient404:
-    "The first request for the target segment returns 404. Later requests succeed; hls.js handles retries or rendition fallback.",
+    "The first time the player asks for this piece, it's told there's no such thing. It has to ask again, or take a blurrier one.",
   delay:
-    "One target-segment response is delayed. A two-second target buffer makes the resulting stall and recovery observable.",
+    "The piece is held up at the server. The player only keeps about two seconds in hand, so you can watch it run out and pick up again.",
   persistent404:
-    "Every rendition of the target segment returns 404. The release gate should reject incomplete playback.",
+    "The piece is missing in all three sizes, however often the player asks. The film can't finish, and the checks have to say so.",
 };
 const names = {
-  baseline: "Clean playback",
-  transient404: "One-shot 404",
-  delay: "Delayed segment",
-  persistent404: "Persistent outage",
+  baseline: "Nothing went wrong",
+  transient404: "One piece missing once",
+  delay: "One piece late",
+  persistent404: "One piece gone for good",
 };
+const recoveries = {
+  "visible stall recovered": "The film stopped, then carried on.",
+  "request retry; no post-start stall observed":
+    "The player asked again and nobody watching would have noticed.",
+  "unrecovered playback": "The film never reached the end.",
+  "no retry or post-start stall observed": "It played straight through.",
+};
+const said = {
+  attach: "Started",
+  manifest: "Got the list",
+  level: "Picture size",
+  segment_loaded: "Got a piece",
+  playing: "Playing",
+  waiting: "Waiting",
+  stalled: "No data",
+  ended: "The end",
+  seeking: "Skipping",
+  seeked: "Skipped",
+  pause: "Paused",
+  error: "Problem",
+  fatal: "Gave up",
+  deadline: "Out of time",
+  finish: "Finished",
+};
+const heights = ["240p", "480p", "720p"];
 let player = null;
 let session = null;
 let events = [];
@@ -67,6 +92,7 @@ async function api(path, body) {
 function now() {
   return Math.round((performance.now() - started) * 100) / 100;
 }
+const seconds = (ms) => `${(ms / 1000).toFixed(2)} s`;
 function clock(value) {
   return `00:${Math.floor(value).toString().padStart(2, "0")}`;
 }
@@ -113,13 +139,22 @@ function sample() {
     level: player ? player.currentLevel : -1,
   };
   if (samples.length < 1000) samples.push(value);
-  $("#frame-count").textContent = `${decodedFrames} frames decoded`;
+  $("#frame-count").textContent = decodedFrames;
   $("#media-time").textContent = `${clock(video.currentTime)} / 00:24`;
   $("#play-progress").style.width =
     `${Math.min(100, (video.currentTime / 24) * 100)}%`;
   $("#buffer-progress").style.width =
     `${Math.min(100, ((video.currentTime + buffer) / 24) * 100)}%`;
-  $("#buffer").textContent = `${buffer.toFixed(2)}s`;
+  $("#buffer").textContent = `${buffer.toFixed(1)} s`;
+}
+
+const pieceName = (index) => `${index * 2} to ${index * 2 + 2} s`;
+
+function requestName(uri) {
+  const piece = /^(\d+p)\/segment_(\d+)\.ts$/.exec(uri);
+  if (piece) return `${piece[1]}, ${pieceName(Number(piece[2]))}`;
+  const list = /^(\d+p)\//.exec(uri);
+  return list ? `${list[1]}, list of pieces` : "List of sizes";
 }
 
 function renderEvents() {
@@ -129,18 +164,14 @@ function renderEvents() {
     .reverse()
     .map((event) => {
       const row = node("div", `event-row ${event.type}`);
-      let detail = event.detail || `media ${event.media_time.toFixed(2)}s`;
+      let detail = event.detail || `${event.media_time.toFixed(1)} s in`;
       if (event.type === "segment_loaded") {
         const fragment = JSON.parse(event.detail);
-        detail = `#${fragment.segment} · level ${fragment.level} · ${fragment.bytes} bytes · ${fragment.load_ms}ms`;
+        detail = `${heights[fragment.level]}, ${pieceName(fragment.segment)}, ${Math.round(fragment.bytes / 1000)} kB`;
       }
       row.append(
-        node("time", "", `${Math.round(event.t_ms)}`),
-        node(
-          "strong",
-          "",
-          event.type === "segment_loaded" ? "segment" : event.type,
-        ),
+        node("time", "", seconds(event.t_ms)),
+        node("strong", "", said[event.type] ?? event.type),
         node("span", "", detail),
       );
       return row;
@@ -159,9 +190,9 @@ function renderRequests() {
     const label = node(
       "span",
       "request-name",
-      `${request.request_id.toString().padStart(2, "0")} ${request.uri}`,
+      requestName(request.uri),
     );
-    label.title = `${request.uri} · attempt ${request.attempt} · ${request.bytes} bytes`;
+    label.title = `${request.uri}, try ${request.attempt}, ${request.bytes} bytes`;
     const chart = node("div", "request-chart");
     const kind =
       request.status === 404
@@ -178,20 +209,23 @@ function renderRequests() {
     row.append(
       label,
       chart,
-      node("span", "request-status", request.status ?? "…"),
       node(
         "span",
-        "request-duration",
-        request.duration_ms === null
-          ? "…"
-          : `${Math.round(request.duration_ms)}ms`,
+        "request-status",
+        request.status === null
+          ? "Waiting"
+          : request.status === 404
+            ? "Missing"
+            : request.duration_ms < 10
+              ? "At once"
+              : seconds(request.duration_ms),
       ),
     );
     return row;
   });
   $("#waterfall").replaceChildren(...rows);
   $("#request-summary").textContent =
-    `${requests.length} requests · ${requests.filter((request) => request.status === 404).length} errors · ${(maximum / 1000).toFixed(2)}s observed`;
+    `${requests.length} requests in ${(maximum / 1000).toFixed(1)} seconds, ${requests.filter((request) => request.status === 404).length || "none"} of them for something missing.`;
 }
 
 async function poll() {
@@ -210,21 +244,26 @@ async function poll() {
 
 function renderReport(report) {
   $("#verdict").textContent =
-    report.verdict === "pass" ? "Pass" : "Release blocked";
+    report.verdict === "pass" ? "Yes" : "No";
   $("#verdict").className = `verdict ${report.verdict}`;
   $("#recovery").textContent =
-    `${report.metrics.recovery_classification}. ${report.metrics.stall_total_ms.toFixed(0)}ms total observed stall.`;
+    recoveries[report.metrics.recovery_classification] +
+    (report.metrics.stall_total_ms
+      ? ` It was stopped for ${seconds(report.metrics.stall_total_ms)}.`
+      : "");
   $("#startup").textContent =
     report.metrics.startup_ms === null
-      ? "—"
-      : `${Math.round(report.metrics.startup_ms)}ms`;
+      ? "Never did"
+      : seconds(report.metrics.startup_ms);
   const rows = report.gates.map((gate) => {
     const row = node("div", "gate-row");
-    row.title = `Observed: ${JSON.stringify(gate.observed)}\nExpected: ${JSON.stringify(gate.expected)}`;
+    const mark = node("i", gate.passed ? "" : "failed", gate.passed ? "✓" : "×");
+    mark.setAttribute("role", "img");
+    mark.setAttribute("aria-label", gate.passed ? "Yes" : "No");
+    row.title = `Saw: ${JSON.stringify(gate.observed)}\nWanted: ${JSON.stringify(gate.expected)}`;
     row.append(
-      node("span", gate.passed ? "passed" : "failed", gate.passed ? "✓" : "×"),
+      mark,
       node("span", "", gate.label),
-      node("span", "gate-value", gate.passed ? "PASS" : "FAIL"),
     );
     return row;
   });
@@ -266,13 +305,12 @@ async function finish(reason) {
     completeRecord = await api(`/api/sessions/${session.id}`);
     renderReport(report);
     setState(
-      report.verdict === "pass" ? "Run passed" : "Release blocked",
+      report.verdict === "pass" ? "Finished" : "Never finished",
       report.verdict === "pass" ? "" : "failed",
     );
-    $("#connection").lastChild.textContent = " Finished";
   } catch (error) {
     toast(error.message);
-    setState("Evidence error", "failed");
+    setState("Couldn't save it", "failed");
   } finally {
     running = false;
     finishing = false;
@@ -283,7 +321,7 @@ async function finish(reason) {
 async function start() {
   if (!Hls.isSupported() || typeof video.webkitDecodedFrameCount !== "number") {
     toast(
-      "Use a Chromium browser with MediaSource and decoded-frame counters for this qualification profile.",
+      "This needs Chrome or Edge, because it counts every picture the browser shows.",
     );
     return;
   }
@@ -300,16 +338,15 @@ async function start() {
   requests = [];
   completeRecord = null;
   $("#export").disabled = true;
-  $("#verdict").textContent = "Running";
+  $("#verdict").textContent = "Playing";
   $("#verdict").className = "verdict neutral";
   $("#gates").replaceChildren(
-    node("p", "empty", "Collecting playback evidence…"),
+    node("p", "", "Each check fills in when the film stops."),
   );
   $("#events").replaceChildren();
   $("#waterfall").replaceChildren();
-  $("#recovery").textContent =
-    "The origin and player clocks are measured separately.";
-  $("#startup").textContent = "—";
+  $("#recovery").textContent = "";
+  $("#startup").textContent = "";
   const scenario = $("#scenario").value;
   try {
     session = await api("/api/sessions", {
@@ -321,9 +358,8 @@ async function start() {
     finishing = false;
     started = performance.now();
     lockControls(true);
-    $("#connection").lastChild.textContent = " Recording";
-    setState("Loading manifest");
-    addEvent("attach", `${scenario}; target segment ${session.plan.segment}`);
+    setState("Fetching the list");
+    addEvent("attach", names[scenario]);
     const level = Number($("#rendition").value);
     player = new Hls({
       startLevel: level < 0 ? 0 : level,
@@ -351,7 +387,7 @@ async function start() {
     });
     player.on(Hls.Events.MANIFEST_PARSED, () => {
       if (level >= 0) player.currentLevel = level;
-      addEvent("manifest", `${player.levels.length} renditions`);
+      addEvent("manifest", `${player.levels.length} picture sizes`);
       video.play().catch((error) => {
         addEvent("fatal", error.message);
         finish("play rejected");
@@ -362,7 +398,7 @@ async function start() {
       $("#quality").textContent = `${current.height}p`;
       addEvent(
         "level",
-        `${current.width}×${current.height}; index ${data.level}`,
+        `${current.width} by ${current.height}`,
       );
     });
     player.on(Hls.Events.FRAG_LOADED, (_event, data) => {
@@ -422,15 +458,15 @@ for (const type of [
     if (type === "playing") {
       setState("Playing");
       const first = events.find((event) => event.type === "playing");
-      $("#startup").textContent = `${Math.round(first.t_ms)}ms`;
+      $("#startup").textContent = seconds(first.t_ms);
     }
-    if (type === "waiting") setState("Waiting for segment", "waiting");
+    if (type === "waiting") setState("Ran out, waiting", "waiting");
     if (type === "ended") finish("ended");
   });
 }
 
 $("#run").addEventListener("click", start);
-$("#stop").addEventListener("click", () => finish("operator stopped"));
+$("#stop").addEventListener("click", () => finish("stopped by hand"));
 $("#pause").addEventListener("click", () => {
   if (video.paused) video.play();
   else video.pause();
@@ -439,9 +475,9 @@ $("#audio").addEventListener("click", () => {
   video.muted = !video.muted;
   $("#audio").setAttribute(
     "aria-label",
-    video.muted ? "Enable audio" : "Mute audio",
+    video.muted ? "Turn the sound on" : "Turn the sound off",
   );
-  toast(video.muted ? "Audio muted" : "Audio enabled");
+  toast(video.muted ? "Sound off" : "Sound on");
 });
 $("#scenario").addEventListener("change", () => {
   $("#scenario-description").textContent = descriptions[$("#scenario").value];
@@ -464,22 +500,22 @@ $("#export").addEventListener("click", () => {
 async function loadPackage() {
   const report = await api("/api/package");
   $("#package-verdict").textContent =
-    `${report.check_count} checks / ${report.failed_count} failures`;
+    `${report.check_count} checks, ${report.failed_count || "none"} failed`;
   $("#package-verdict").className = `verdict ${report.verdict}`;
   $("#renditions").replaceChildren(
     ...report.renditions.map((rendition) => {
       const row = node("div", "package-row");
       row.setAttribute("role", "row");
       row.append(
-        node("span", "", `${rendition.name} / ${rendition.resolution}`),
+        node("span", "", `${rendition.name}, ${rendition.resolution}`),
         node("span", "", rendition.segments.length),
-        node("span", "", `${rendition.duration.toFixed(2)}s`),
+        node("span", "", `${rendition.duration.toFixed(0)} seconds`),
         node(
           "span",
           "",
-          `${(rendition.peak_bits_per_second / 1000).toFixed(0)} kbps`,
+          `${(rendition.peak_bits_per_second / 1e6).toFixed(1)} megabits a second`,
         ),
-        node("span", "aligned", "✓ aligned"),
+        node("span", "", "Yes"),
       );
       return row;
     }),
@@ -500,12 +536,12 @@ async function loadExamples() {
         node(
           "span",
           "",
-          `${record.report.verdict.toUpperCase()} · ${record.requests.length} requests`,
+          `${record.report.verdict === "fail" ? "Not good enough" : "Good enough"}, ${record.requests.length} requests`,
         ),
       );
       button.addEventListener("click", () => {
         if (running) {
-          toast("Finish the active run before opening recorded evidence.");
+          toast("Let this one finish, or stop it, first.");
           return;
         }
         completeRecord = record;
@@ -514,10 +550,9 @@ async function loadExamples() {
         renderEvents();
         renderRequests();
         renderReport(record.report);
-        setState("Recorded evidence / video not replayed");
-        $("#connection").lastChild.textContent = " Recorded run";
+        setState("From before, not playing now");
         toast(
-          `Loaded recorded evidence: ${names[record.plan.scenario]}. The video is not replayed.`,
+          `${names[record.plan.scenario]}: these are the notes from that play. The film isn't playing.`,
         );
         $("#trace-title").scrollIntoView({
           behavior: "smooth",

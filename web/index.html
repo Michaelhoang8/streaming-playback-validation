@@ -3,29 +3,26 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Playback qualification</title>
+    <title>Break the film</title>
+    <link rel="icon" href="/poster.jpg" />
     <link rel="stylesheet" href="/style.css" />
     <script src="/vendor/hls.min.js" defer></script>
     <script src="/app.js" defer></script>
   </head>
   <body>
-    <header class="topbar">
-      <a class="wordmark" href="/" aria-label="Playback qualification home"
-        ><span class="mark">▷</span> FRAME / QA</a
-      >
-      <span class="top-label">LOCAL HLS ORIGIN</span>
-      <span id="connection" class="connection"><i></i> Ready</span>
+    <header>
+      <div>
+        <h1>Break the film</h1>
+        <p>
+          This is a real film, sent to a real player in two-second pieces. Lose
+          a piece, hold one up, and see whether the player gets to the end.
+        </p>
+      </div>
+      <a class="over" href="/tub">Keep the tub full</a>
     </header>
     <main>
-      <div class="page-heading">
-        <div>
-          <p class="eyebrow">MEDIA ENGINEERING / RELEASE 01</p>
-          <h1>Playback qualification</h1>
-        </div>
-        <a href="#package" class="text-link">Package evidence</a>
-      </div>
       <div class="workspace">
-        <section class="viewer" aria-label="Video playback">
+        <section class="set" aria-label="The film">
           <div class="video-frame">
             <video
               id="video"
@@ -33,75 +30,65 @@
               muted
               playsinline
               preload="none"
-              aria-label="Big Buck Bunny test excerpt"
+              aria-label="24 seconds of Big Buck Bunny"
             ></video>
-            <div class="video-tag">
-              BIG BUCK BUNNY <span>35–59s EXCERPT</span>
-            </div>
-            <div id="video-state" class="video-state">Ready to test</div>
+            <div id="video-state" class="video-state">Ready</div>
           </div>
           <div class="transport">
             <button
               id="pause"
-              class="icon-button"
-              aria-label="Pause or resume playback"
+              class="knob"
+              aria-label="Pause or carry on"
               disabled
             >
               Ⅱ
             </button>
-            <span id="media-time" class="mono">00:00 / 00:24</span>
+            <span id="media-time">00:00 / 00:24</span>
             <div class="progress-track">
               <div id="buffer-progress"></div>
               <div id="play-progress"></div>
             </div>
-            <span id="quality" class="mono quality">—</span>
-            <button id="audio" class="icon-button" aria-label="Enable audio">
+            <span id="quality"></span>
+            <button id="audio" class="knob" aria-label="Turn the sound on">
               ♪
             </button>
           </div>
-          <div class="viewer-caption">
-            <span>H.264 / AAC · 24 fps · 2s segments</span
-            ><span id="frame-count">0 frames decoded</span>
-          </div>
-          <p class="attribution">
-            © 2008 Blender Foundation /
-            <a href="https://www.bigbuckbunny.org/">bigbuckbunny.org</a> ·
-            <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>
-            · cropped in time, transcoded &amp; stereo downmixed
-          </p>
         </section>
-        <aside class="test-panel" aria-label="Experiment controls">
-          <div class="panel-heading"><h2>Test conditions</h2></div>
-          <label for="scenario">Origin scenario</label>
+        <aside class="panel" aria-label="What to break">
+          <label for="scenario">What goes wrong</label>
           <select id="scenario">
-            <option value="baseline">01 / Clean playback</option>
-            <option value="transient404">02 / One segment returns 404</option>
-            <option value="delay">03 / Delayed segment</option>
+            <option value="baseline">Nothing</option>
+            <option value="transient404">One piece goes missing once</option>
+            <option value="delay">One piece turns up late</option>
             <option value="persistent404">
-              04 / Persistent segment outage
+              One piece is gone for good
             </option>
           </select>
-          <div class="two-fields">
+          <p id="scenario-description">
+            Every piece should arrive first time and the film should reach the
+            end.
+          </p>
+          <div class="two">
             <div>
-              <label for="rendition">Start rendition</label
-              ><select id="rendition">
-                <option value="1">480p</option>
-                <option value="0">240p</option>
-                <option value="2">720p</option>
-                <option value="-1">Automatic</option>
+              <label for="segment">Which piece</label
+              ><select id="segment">
+                <option value="2">4 to 6 s</option>
+                <option value="1">2 to 4 s</option>
+                <option value="4">8 to 10 s</option>
               </select>
             </div>
             <div>
-              <label for="segment">Target segment</label
-              ><select id="segment">
-                <option value="2">02 / 4–6s</option>
-                <option value="1">01 / 2–4s</option>
-                <option value="4">04 / 8–10s</option>
+              <label for="rendition">Start with</label
+              ><select id="rendition">
+                <option value="1">Fine (480p)</option>
+                <option value="0">Blurry (240p)</option>
+                <option value="2">Sharp (720p)</option>
+                <option value="-1">Let it choose</option>
               </select>
             </div>
           </div>
           <div id="delay-control" hidden>
-            <label for="delay">Delay (milliseconds)</label
+            <label for="delay">How late, in thousandths of a second</label
             ><input
               id="delay"
               type="number"
@@ -111,129 +98,107 @@
               value="5500"
             />
           </div>
-          <p id="scenario-description" class="condition-note">
-            No faults. Every segment request must succeed and playback must
-            reach the end.
-          </p>
-          <button id="run" class="primary">Run qualification</button>
-          <button id="stop" class="secondary" disabled>Stop run</button>
-          <div class="measurements">
-            <div>
-              <span>First playback</span><strong id="startup">—</strong>
-            </div>
-            <div><span>Buffer ahead</span><strong id="buffer">—</strong></div>
-            <div>
-              <span>Player status</span><strong id="status">Idle</strong>
-            </div>
+          <div class="go">
+            <button id="run" class="primary">Play it</button>
+            <button id="stop" class="secondary" disabled>Stop</button>
           </div>
-          <p class="scope-note">
-            Actual browser playback on a loopback origin. Faults affect this run
-            only. No CDN or device-farm simulation.
-          </p>
+          <dl class="measurements">
+            <div>
+              <dt>Took to start</dt>
+              <dd id="startup"></dd>
+            </div>
+            <div>
+              <dt>Film in hand</dt>
+              <dd id="buffer"></dd>
+            </div>
+            <div>
+              <dt>Right now</dt>
+              <dd id="status">Ready</dd>
+            </div>
+            <div>
+              <dt>Pictures shown</dt>
+              <dd id="frame-count">0</dd>
+            </div>
+          </dl>
         </aside>
       </div>
 
-      <section class="trace-section" aria-labelledby="trace-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">REQUEST EVIDENCE</p>
-            <h2 id="trace-title">Segment delivery</h2>
+      <div class="floor">
+        <section class="mat" aria-labelledby="trace-title">
+          <div class="heading">
+            <h2 id="trace-title">What the player asked for</h2>
+            <div class="key">
+              <span><i class="ok"></i>Arrived</span
+              ><span><i class="bad"></i>Missing</span
+              ><span><i class="late"></i>Late</span>
+            </div>
           </div>
-          <div class="trace-legend">
-            <span><i class="ok-dot"></i>200</span
-            ><span><i class="bad-dot"></i>404</span
-            ><span><i class="delay-dot"></i>Delayed</span>
-          </div>
-        </div>
-        <div class="trace-meta">
-          <span id="request-summary"
-            >Run a test to inspect actual origin requests.</span
-          ><span>Origin monotonic clock · milliseconds</span>
-        </div>
-        <div id="waterfall" class="waterfall">
-          <div class="trace-empty">
-            <span>00</span>
-            <div class="empty-line"></div>
-            <span>24s</span>
-          </div>
-        </div>
-      </section>
-
-      <div class="results-grid">
-        <section class="gate-panel" aria-labelledby="gates-title">
-          <div class="section-heading">
-            <h2 id="gates-title">Release gates</h2>
-            <span id="verdict" class="verdict neutral">Not run</span>
-          </div>
-          <p id="recovery" class="recovery">
-            Qualification requires measured playback completion and decoded
-            frames.
-          </p>
-          <div id="gates" class="gate-list">
-            <p class="empty">Results appear when the run finishes.</p>
-          </div>
-          <button id="export" class="text-button" disabled>
-            Export full evidence JSON
-          </button>
+          <p id="request-summary">Play it, and every request shows up here.</p>
+          <div id="waterfall"></div>
         </section>
-        <section class="events-panel" aria-labelledby="events-title">
-          <div class="section-heading">
-            <h2 id="events-title">Player events</h2>
-            <span class="subtle">Player clock · milliseconds</span>
-          </div>
-          <div id="events" class="events">
-            <p class="empty">Waiting for a playback session.</p>
-          </div>
-        </section>
+        <div class="pair">
+          <section class="mat" aria-labelledby="gates-title">
+            <div class="heading">
+              <h2 id="gates-title">Good enough to put out?</h2>
+              <span id="verdict" class="verdict neutral">Not played yet</span>
+            </div>
+            <p id="recovery">Each check fills in when the film stops.</p>
+            <div id="gates"></div>
+            <button id="export" class="secondary" disabled>
+              Download everything it saw
+            </button>
+          </section>
+          <section class="mat" aria-labelledby="events-title">
+            <div class="heading">
+              <h2 id="events-title">What the player said</h2>
+            </div>
+            <div id="events" class="events" tabindex="0">
+              <p>Nothing yet. Newest will be at the top.</p>
+            </div>
+          </section>
+        </div>
       </div>
 
-      <section
-        class="package-section"
-        id="package"
-        aria-labelledby="package-title"
-      >
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">OFFLINE VALIDATION</p>
-            <h2 id="package-title">The packaged asset</h2>
-          </div>
-          <span id="package-verdict" class="verdict neutral">Loading</span>
-        </div>
-        <div
-          class="package-table"
-          role="table"
-          aria-label="Rendition validation"
-        >
-          <div class="package-row table-head" role="row">
-            <span>Rendition</span><span>Segments</span><span>Duration</span
-            ><span>Measured peak</span><span>Alignment</span>
-          </div>
-          <div id="renditions"></div>
-        </div>
-        <p class="scope-note">
-          Pinned media hashes, first-packet keyframes, presentation boundaries,
-          declared codecs, bitrate budgets and independent FFmpeg decode. These
-          are local VOD release checks, not a universal HLS conformance suite.
+      <section class="archive" aria-labelledby="archive-title">
+        <h2 id="archive-title">Four plays from before</h2>
+        <p>
+          Each one was recorded from a real browser. Pick one to see what it
+          asked for and how it did.
         </p>
+        <div id="examples" class="examples"></div>
       </section>
 
-      <section class="archive-section" aria-labelledby="archive-title">
-        <div class="section-heading">
-          <h2 id="archive-title">Recorded experiments</h2>
-          <span class="subtle">Committed browser evidence</span>
+      <section id="package" class="package" aria-labelledby="package-title">
+        <div class="heading">
+          <h2 id="package-title">The film itself</h2>
+          <span id="package-verdict" class="verdict neutral">Loading</span>
         </div>
-        <div id="examples" class="examples">
-          <p class="empty">No recorded experiments yet.</p>
+        <p>
+          Before anything plays, every piece is taken apart: does it start on a
+          whole picture, is it exactly as long as it says, do the three sizes
+          cut at the same instant, and does it open in a second program?
+        </p>
+        <div class="table" role="table" aria-label="The three picture sizes">
+          <div class="package-row head" role="row">
+            <span role="columnheader">Picture</span
+            ><span role="columnheader">Pieces</span
+            ><span role="columnheader">Long</span
+            ><span role="columnheader">Needs at most</span
+            ><span role="columnheader">Cuts line up</span>
+          </div>
+          <div id="renditions" role="rowgroup"></div>
         </div>
       </section>
-      <footer>
-        <span>Source file 00:35.000 → 00:59.000 · CC BY 3.0</span
-        ><span
-          >hls.js <span id="hls-version"></span> · 3 renditions · 36
-          segments</span
-        >
-      </footer>
     </main>
+    <footer>
+      <p>
+        Film: (c) copyright 2008, Blender Foundation /
+        <a href="https://www.bigbuckbunny.org/">www.bigbuckbunny.org</a>,
+        <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
+        Seconds 35 to 59, re-encoded, with the sound mixed down to stereo.
+        Played by hls.js <span id="hls-version"></span>.
+      </p>
+    </footer>
     <div id="toast" role="status" hidden></div>
   </body>
 </html>

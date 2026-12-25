@@ -212,23 +212,25 @@ def qualify(plan, observations, requests):
 
     gate(
         "startup",
-        "First playback ≤ 3 seconds",
+        "Started within three seconds",
         first_play is not None and first_play["t_ms"] <= 3000,
         metrics["startup_ms"],
         "≤3000ms from player attachment; includes manifest loading",
     )
-    gate("completion", "Playback reaches the end", ended, ended, True)
+    gate("completion", "Reached the end", ended, ended, True)
     gate(
         "decode",
-        "Frames were decoded",
+        "Showed the pictures, at least 500 of 576",
         decoded >= 500,
         decoded,
         "≥500 decoded frames for the 576-frame clip",
     )
-    gate("fatal", "No fatal player error", not fatal, len(fatal), 0)
+    gate("fatal", "The player never gave up", not fatal, len(fatal), 0)
     gate(
         "stall_budget",
-        "Stall budget",
+        "Stopped for no more than eight seconds"
+        if plan["scenario"] == "delay"
+        else "Stopped for no more than half a second",
         not metrics["unresolved_stall"]
         and metrics["stall_total_ms"] <= (8000 if plan["scenario"] == "delay" else 500),
         metrics["stall_total_ms"],
@@ -237,7 +239,7 @@ def qualify(plan, observations, requests):
     if plan["scenario"] == "baseline":
         gate(
             "clean_origin",
-            "Every media request succeeds",
+            "Every piece arrived first time",
             bool(requests) and all(request["status"] == 200 for request in requests),
             [request["status"] for request in requests],
             "All 200",
@@ -245,7 +247,7 @@ def qualify(plan, observations, requests):
     else:
         gate(
             "fault_exercised",
-            "Configured fault was exercised",
+            "The thing meant to go wrong did",
             bool(injected),
             len(injected),
             "At least one actual fault response",
@@ -253,7 +255,7 @@ def qualify(plan, observations, requests):
     if plan["scenario"] == "transient404":
         gate(
             "retry_recovered",
-            "Failed segment was fetched successfully",
+            "Got the missing piece in the end",
             bool(network_recovery),
             network_recovery,
             "Successful fetch of same segment index after the injected 404; rendition may change",
@@ -262,14 +264,14 @@ def qualify(plan, observations, requests):
         actual_delays = [item["duration_ms"] for item in injected]
         gate(
             "delay_measured",
-            "Origin delay reached its target",
+            "The piece really was that late",
             any(value >= plan["delay_ms"] - 5 for value in actual_delays),
             actual_delays,
             f"≥{plan['delay_ms'] - 5}ms measured origin service duration",
         )
         gate(
             "stall_recovered",
-            "Observed stall resumes",
+            "Stopped, then carried on",
             bool(stalls) and not metrics["unresolved_stall"],
             stalls,
             "At least one waiting→playing interval after first playback",

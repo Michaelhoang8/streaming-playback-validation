@@ -1,14 +1,14 @@
 {
-  "measured_at": "2026-11-29T04:07:59.047905+00:00",
+  "measured_at": "2026-12-25T12:19:17.857473+00:00",
   "status": "passed",
-  "browser_version": "145.0.7632.6",
-  "capture_script_sha256": "d86211c8ddd624fbf508a099a2f05ae9880b407577684c780d8386046889164a",
-  "playwright_version": "1.58.0",
+  "browser_version": "153.0.8010.12",
+  "capture_script_sha256": "f59bbe64afa012e41fc929727567440b48004c8989563a8d2c82685b190c44f8",
+  "playwright_version": "1.63.0",
   "cases": [
     {
       "scenario": "baseline",
       "verdict": "pass",
-      "startup_ms": 110.1,
+      "startup_ms": 192.7,
       "stall_total_ms": 0,
       "requests": 14,
       "recovery": "no retry or post-start stall observed",
@@ -24,7 +24,7 @@
     {
       "scenario": "transient404",
       "verdict": "pass",
-      "startup_ms": 56.6,
+      "startup_ms": 170.2,
       "stall_total_ms": 0,
       "requests": 17,
       "recovery": "request retry; no post-start stall observed",
@@ -40,8 +40,8 @@
     {
       "scenario": "delay",
       "verdict": "pass",
-      "startup_ms": 59.8,
-      "stall_total_ms": 3553.4,
+      "startup_ms": 186.8,
+      "stall_total_ms": 3613.1,
       "requests": 14,
       "recovery": "visible stall recovered",
       "assertions": [
@@ -56,7 +56,7 @@
     {
       "scenario": "persistent404",
       "verdict": "fail",
-      "startup_ms": 58,
+      "startup_ms": 165.9,
       "stall_total_ms": 0,
       "requests": 9,
       "recovery": "unrecovered playback",
@@ -74,7 +74,8 @@
     "390px layout has no horizontal overflow",
     "archive retains complete provenance",
     "archive visibly distinguished from live playback",
-    "event markup rendered literally without execution"
+    "event markup rendered literally without execution",
+    "bathtub page plays, chooses and fits a phone with nothing loaded from outside"
   ],
   "mobile_scope": "390px responsive layout only; not mobile-device playback",
   "download_scope": "Native download event and exact browser Blob; OS save transfer is not tested"

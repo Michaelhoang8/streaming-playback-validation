@@ -23,9 +23,10 @@ def main():
     )
     args = parser.parse_args()
     output = ROOT / "evidence"
+    pictures = ROOT / "runtime" / "pictures"
     for directory in (
         output / "runs",
-        output / "screenshots",
+        pictures,
         ROOT / "runtime" / "videos",
     ):
         directory.mkdir(parents=True, exist_ok=True)
@@ -61,17 +62,17 @@ def main():
             page.goto(args.url)
             page.locator("#package-verdict").filter(has_text="412 checks").wait_for()
             page.select_option("#scenario", scenario)
-            page.get_by_role("button", name="Run qualification").click()
+            page.get_by_role("button", name="Play it", exact=True).click()
             if scenario == "baseline":
                 page.wait_for_function("() => document.querySelector('#video').currentTime > 5")
-                page.screenshot(path=str(output / "screenshots" / "playback.png"), full_page=False)
+                page.screenshot(path=str(pictures / "playback.png"), full_page=False)
             if scenario == "delay":
                 page.wait_for_function(
-                    "() => document.querySelector('#video').currentTime > 3.9 && document.querySelector('#status').textContent === 'Waiting for segment'",
+                    "() => document.querySelector('#video').currentTime > 3.9 && document.querySelector('#status').textContent === 'Ran out, waiting'",
                     timeout=15000,
                 )
                 page.screenshot(
-                    path=str(output / "screenshots" / "delayed-segment.png"),
+                    path=str(pictures / "delayed-segment.png"),
                     full_page=True,
                 )
             page.wait_for_function("() => completeRecord !== null && !running", timeout=60000)
@@ -101,7 +102,7 @@ def main():
                 json.dumps(record, indent=2) + "\n", encoding="utf-8"
             )
             page.screenshot(
-                path=str(output / "screenshots" / f"{scenario}-result.png"),
+                path=str(pictures / f"{scenario}-result.png"),
                 full_page=True,
             )
             # A native download event and the exact browser-created Blob are both verified.
@@ -112,7 +113,7 @@ def main():
                 URL.createObjectURL = function(blob) { window.exportedBlob = blob; return original.call(this, blob); };
             }""")
             with page.expect_download() as download_event:
-                page.get_by_role("button", name="Export full evidence JSON").click()
+                page.get_by_role("button", name="Download everything it saw").click()
             assert download_event.value.suggested_filename.endswith(".json")
             exported = json.loads(page.evaluate("window.exportedBlob.text()"))
             assert exported == record
@@ -143,7 +144,7 @@ def main():
             context.close()
             if video and args.record:
                 source = video.path()
-                target = output / "playback-recovery.mp4"
+                target = ROOT / "runtime" / "late-piece.mp4"
                 subprocess.run(
                     [
                         "ffmpeg",
@@ -180,8 +181,8 @@ def main():
         assert mobile.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), (
             "Horizontal overflow"
         )
-        mobile.screenshot(path=str(output / "screenshots" / "mobile-layout.png"), full_page=True)
-        mobile.locator(".example").filter(has_text="One-shot 404").click()
+        mobile.screenshot(path=str(pictures / "mobile-layout.png"), full_page=True)
+        mobile.locator(".example").filter(has_text="One piece missing once").click()
         mobile.wait_for_function("() => completeRecord?.plan.scenario === 'transient404'")
         archived = mobile.evaluate("completeRecord")
         archived.pop("name")
@@ -189,7 +190,7 @@ def main():
             (output / "runs" / "transient404.json").read_text(encoding="utf-8")
         )
         assert archived == expected_archive, "Archive view dropped provenance fields"
-        assert "Recorded evidence" in mobile.locator("#video-state").inner_text()
+        assert "From before" in mobile.locator("#video-state").inner_text()
         # Browser-only hostile-text fixture, never written into captured run evidence.
         fixture = json.loads(json.dumps(expected_archive))
         fixture["name"] = "literal-event-test"
@@ -198,10 +199,22 @@ def main():
         )
         mobile.route("**/api/examples", lambda route: route.fulfill(json=[fixture]))
         mobile.reload()
-        mobile.locator(".example").filter(has_text="One-shot 404").click()
+        mobile.locator(".example").filter(has_text="One piece missing once").click()
         assert mobile.locator("#events img").count() == 0
         assert "<img src=x onerror=" in mobile.locator("#events").inner_text()
         assert mobile.evaluate("window.eventMarkupExecuted === undefined")
+        # The bathtub page: closed to the outside, and it plays, chooses and fits on a phone.
+        problems = []
+        tub = browser.new_page(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
+        tub.on("pageerror", lambda error: problems.append(str(error)))
+        tub.on("console", lambda line: problems.append(line.text) if line.type == "error" else None)
+        tub.goto(f"{args.url}/tub")
+        assert tub.locator("#headline").inner_text() == "193 stops an hour, or 32"
+        tub.get_by_role("button", name="Think five ahead").click()
+        tub.locator("#people [data-n='1']").click()
+        assert tub.locator("#headline").inner_text() == "5 stops an hour, or 2"
+        assert tub.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+        assert not problems, problems
         browser.close()
     (output / "browser-checks.json").write_text(
         json.dumps(
@@ -217,6 +230,7 @@ def main():
                     "archive retains complete provenance",
                     "archive visibly distinguished from live playback",
                     "event markup rendered literally without execution",
+                    "bathtub page plays, chooses and fits a phone with nothing loaded from outside",
                 ],
                 "mobile_scope": "390px responsive layout only; not mobile-device playback",
                 "download_scope": "Native download event and exact browser Blob; OS save transfer is not tested",

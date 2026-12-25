@@ -1,13 +1,13 @@
 {
-  "id": "26f384acd4ab4adc",
+  "id": "c36cc8cd7f104d10",
   "fingerprints": {
     "package_derivation_sha256": "b32d84bf4ae99f4512d2984db8fbd6f040df16cd1af6919dcef7964c13a9ade6",
-    "origin_sha256": "acd28052ca2ab426d776cef0dbe2079e8f62cd476a8f74a51278814e7a4bda2a",
-    "qualification_sha256": "724fba6985c676c73d8409e542c6bfefadaebe03ab10cf42395233ca94254018",
-    "player_sha256": "4b82f5650f259104a4b3c6f4748ac4da98fb0f54f9bda99349146b3b52fa29be",
+    "origin_sha256": "01695eff47bb3ba80645cb06d363eee15857ea5fc27aa89c79d7ba10edf4a22d",
+    "qualification_sha256": "448ba1c2a53fb8ccd19b7ae867ed6d49d947d5d89661d6e88166f9e539deccbe",
+    "player_sha256": "f714fc35aa52fb2bb85f402a41cadbb18c3bb15acc46ac0e7195ff69a25375d9",
     "hls_js_sha256": "cfc70cc9e9fc63d071919e087670abc760c8fd1bc889b88588026e4d22193bbe"
   },
-  "created_at": "2026-11-29T04:07:56.165463+00:00",
+  "created_at": "2026-12-25T12:19:13.783881+00:00",
   "plan": {
     "scenario": "persistent404",
     "segment": 2,
@@ -20,9 +20,9 @@
       "uri": "master.m3u8",
       "segment": null,
       "attempt": 1,
-      "start_ms": 6.61,
-      "end_ms": 6.77,
-      "duration_ms": 0.15,
+      "start_ms": 49.29,
+      "end_ms": 49.33,
+      "duration_ms": 0.04,
       "status": 200,
       "bytes": 498,
       "fault": ""
@@ -32,9 +32,9 @@
       "uri": "480p/index.m3u8",
       "segment": null,
       "attempt": 1,
-      "start_ms": 12.07,
-      "end_ms": 12.2,
-      "duration_ms": 0.12,
+      "start_ms": 99.46,
+      "end_ms": 99.51,
+      "duration_ms": 0.04,
       "status": 200,
       "bytes": 537,
       "fault": ""
@@ -44,9 +44,9 @@
       "uri": "480p/segment_000.ts",
       "segment": 0,
       "attempt": 1,
-      "start_ms": 18.39,
-      "end_ms": 18.53,
-      "duration_ms": 0.14,
+      "start_ms": 148.78,
+      "end_ms": 148.85,
+      "duration_ms": 0.06,
       "status": 200,
       "bytes": 173900,
       "fault": ""
@@ -56,9 +56,9 @@
       "uri": "480p/segment_001.ts",
       "segment": 1,
       "attempt": 1,
-      "start_ms": 113.26,
-      "end_ms": 113.42,
-      "duration_ms": 0.16,
+      "start_ms": 303.03,
+      "end_ms": 303.1,
+      "duration_ms": 0.07,
       "status": 200,
       "bytes": 200784,
       "fault": ""
@@ -68,8 +68,8 @@
       "uri": "480p/segment_002.ts",
       "segment": 2,
       "attempt": 1,
-      "start_ms": 2113.27,
-      "end_ms": 2113.27,
+      "start_ms": 2301.01,
+      "end_ms": 2301.02,
       "duration_ms": 0,
       "status": 404,
       "bytes": 25,
@@ -80,9 +80,9 @@
       "uri": "240p/index.m3u8",
       "segment": null,
       "attempt": 1,
-      "start_ms": 2117.29,
-      "end_ms": 2117.4,
-      "duration_ms": 0.1,
+      "start_ms": 2306.48,
+      "end_ms": 2306.51,
+      "duration_ms": 0.03,
       "status": 200,
       "bytes": 537,
       "fault": ""
@@ -92,8 +92,8 @@
       "uri": "240p/segment_002.ts",
       "segment": 2,
       "attempt": 1,
-      "start_ms": 2119.94,
-      "end_ms": 2119.95,
+      "start_ms": 2311.4,
+      "end_ms": 2311.4,
       "duration_ms": 0,
       "status": 404,
       "bytes": 25,
@@ -104,9 +104,9 @@
       "uri": "720p/index.m3u8",
       "segment": null,
       "attempt": 1,
-      "start_ms": 2121.88,
-      "end_ms": 2121.96,
-      "duration_ms": 0.08,
+      "start_ms": 2357.02,
+      "end_ms": 2357.05,
+      "duration_ms": 0.03,
       "status": 200,
       "bytes": 537,
       "fault": ""
@@ -116,8 +116,8 @@
       "uri": "720p/segment_002.ts",
       "segment": 2,
       "attempt": 1,
-      "start_ms": 2123.91,
-      "end_ms": 2123.92,
+      "start_ms": 2404.68,
+      "end_ms": 2404.69,
       "duration_ms": 0,
       "status": 404,
       "bytes": 25,
@@ -139,9 +139,9 @@
   "report": {
     "verdict": "fail",
     "metrics": {
-      "startup_ms": 58,
+      "startup_ms": 165.9,
       "ended": false,
-      "decoded_frames": 50,
+      "decoded_frames": 55,
       "dropped_frames": 0,
       "stall_intervals": [],
       "stall_total_ms": 0,
@@ -158,42 +158,42 @@
     "gates": [
       {
         "code": "startup",
-        "label": "First playback \u2264 3 seconds",
+        "label": "Started within three seconds",
         "passed": true,
-        "observed": 58,
+        "observed": 165.9,
         "expected": "\u22643000ms from player attachment; includes manifest loading"
       },
       {
         "code": "completion",
-        "label": "Playback reaches the end",
+        "label": "Reached the end",
         "passed": false,
         "observed": false,
         "expected": true
       },
       {
         "code": "decode",
-        "label": "Frames were decoded",
+        "label": "Showed the pictures, at least 500 of 576",
         "passed": false,
-        "observed": 50,
+        "observed": 55,
         "expected": "\u2265500 decoded frames for the 576-frame clip"
       },
       {
         "code": "fatal",
-        "label": "No fatal player error",
+        "label": "The player never gave up",
         "passed": false,
         "observed": 1,
         "expected": 0
       },
       {
         "code": "stall_budget",
-        "label": "Stall budget",
+        "label": "Stopped for no more than half a second",
         "passed": true,
         "observed": 0,
         "expected": "\u22648000ms for delayed segment; \u2264500ms otherwise; no unresolved waiting"
       },
       {
         "code": "fault_exercised",
-        "label": "Configured fault was exercised",
+        "label": "The thing meant to go wrong did",
         "passed": true,
         "observed": 3,
         "expected": "At least one actual fault response"
@@ -203,159 +203,167 @@
       "events": [
         {
           "type": "attach",
-          "t_ms": 0.3,
+          "t_ms": 0.4,
           "media_time": 0,
-          "detail": "persistent404; target segment 2"
+          "detail": "One piece gone for good"
         },
         {
           "type": "manifest",
-          "t_ms": 9,
+          "t_ms": 54.8,
           "media_time": 0,
-          "detail": "3 renditions"
+          "detail": "3 picture sizes"
         },
         {
           "type": "waiting",
-          "t_ms": 10.8,
+          "t_ms": 58.6,
           "media_time": 0,
           "detail": ""
         },
         {
           "type": "segment_loaded",
-          "t_ms": 20.5,
+          "t_ms": 112.5,
           "media_time": 0,
-          "detail": "{\"segment\":0,\"level\":1,\"bytes\":173900,\"load_ms\":3.3}"
+          "detail": "{\"segment\":0,\"level\":1,\"bytes\":173900,\"load_ms\":3.7}"
         },
         {
           "type": "playing",
-          "t_ms": 58,
-          "media_time": 0,
+          "t_ms": 165.9,
+          "media_time": 0.001,
           "detail": ""
         },
         {
           "type": "level",
-          "t_ms": 58.4,
-          "media_time": 0,
-          "detail": "854\u00d7480; index 1"
+          "t_ms": 166.6,
+          "media_time": 0.001,
+          "detail": "854 by 480"
         },
         {
           "type": "segment_loaded",
-          "t_ms": 113.4,
-          "media_time": 0.014,
-          "detail": "{\"segment\":1,\"level\":1,\"bytes\":200784,\"load_ms\":2.9}"
+          "t_ms": 263.3,
+          "media_time": 0.058,
+          "detail": "{\"segment\":1,\"level\":1,\"bytes\":200784,\"load_ms\":4.5}"
         },
         {
           "type": "error",
-          "t_ms": 2114.8,
-          "media_time": 2.015,
+          "t_ms": 2262.9,
+          "media_time": 2.057,
           "detail": "fragLoadError; HTTP 404; fatal=false"
         },
         {
           "type": "error",
-          "t_ms": 2119.5,
-          "media_time": 2.02,
+          "t_ms": 2312.8,
+          "media_time": 2.107,
           "detail": "fragLoadError; HTTP 404; fatal=false"
         },
         {
           "type": "error",
-          "t_ms": 2123.5,
-          "media_time": 2.025,
+          "t_ms": 2404.7,
+          "media_time": 2.2,
           "detail": "fragLoadError; HTTP 404; fatal=true"
         },
         {
           "type": "fatal",
-          "t_ms": 2123.6,
-          "media_time": 2.025,
+          "t_ms": 2405.1,
+          "media_time": 2.2,
           "detail": "fragLoadError"
         },
         {
           "type": "finish",
-          "t_ms": 2123.8,
-          "media_time": 2.025,
+          "t_ms": 2405.3,
+          "media_time": 2.2,
           "detail": "fatal player error"
         },
         {
           "type": "pause",
-          "t_ms": 2124.2,
-          "media_time": 2.025,
+          "t_ms": 2406.2,
+          "media_time": 2.2,
           "detail": ""
         }
       ],
       "samples": [
         {
-          "t_ms": 255.6,
-          "media_time": 0.157,
-          "buffer_seconds": 3.852,
-          "decoded_frames": 5,
+          "t_ms": 255.9,
+          "media_time": 0.051,
+          "buffer_seconds": 0,
+          "decoded_frames": 4,
           "dropped_frames": 0,
           "level": 1
         },
         {
-          "t_ms": 505.4,
-          "media_time": 0.407,
-          "buffer_seconds": 3.602,
-          "decoded_frames": 11,
+          "t_ms": 505.6,
+          "media_time": 0.3,
+          "buffer_seconds": 3.708,
+          "decoded_frames": 10,
           "dropped_frames": 0,
           "level": 1
         },
         {
-          "t_ms": 755.4,
-          "media_time": 0.657,
-          "buffer_seconds": 3.351,
-          "decoded_frames": 17,
+          "t_ms": 755.8,
+          "media_time": 0.551,
+          "buffer_seconds": 3.458,
+          "decoded_frames": 16,
           "dropped_frames": 0,
           "level": 1
         },
         {
-          "t_ms": 1005.1,
-          "media_time": 0.906,
-          "buffer_seconds": 3.102,
-          "decoded_frames": 24,
+          "t_ms": 1005.7,
+          "media_time": 0.801,
+          "buffer_seconds": 3.208,
+          "decoded_frames": 22,
           "dropped_frames": 0,
           "level": 1
         },
         {
-          "t_ms": 1255.3,
-          "media_time": 1.156,
-          "buffer_seconds": 2.853,
-          "decoded_frames": 29,
+          "t_ms": 1255.7,
+          "media_time": 1.051,
+          "buffer_seconds": 2.958,
+          "decoded_frames": 28,
           "dropped_frames": 0,
           "level": 1
         },
         {
-          "t_ms": 1504.4,
-          "media_time": 1.406,
-          "buffer_seconds": 2.603,
-          "decoded_frames": 35,
+          "t_ms": 1505.7,
+          "media_time": 1.301,
+          "buffer_seconds": 2.708,
+          "decoded_frames": 34,
           "dropped_frames": 0,
           "level": 1
         },
         {
-          "t_ms": 1755.5,
-          "media_time": 1.657,
-          "buffer_seconds": 2.351,
-          "decoded_frames": 41,
+          "t_ms": 1755.7,
+          "media_time": 1.551,
+          "buffer_seconds": 2.458,
+          "decoded_frames": 40,
           "dropped_frames": 0,
           "level": 1
         },
         {
-          "t_ms": 2005,
-          "media_time": 1.907,
-          "buffer_seconds": 2.102,
-          "decoded_frames": 48,
+          "t_ms": 2005.7,
+          "media_time": 1.801,
+          "buffer_seconds": 2.208,
+          "decoded_frames": 46,
           "dropped_frames": 0,
           "level": 1
         },
         {
-          "t_ms": 2123.8,
-          "media_time": 2.025,
-          "buffer_seconds": 1.984,
-          "decoded_frames": 50,
+          "t_ms": 2255.7,
+          "media_time": 2.051,
+          "buffer_seconds": 1.958,
+          "decoded_frames": 52,
+          "dropped_frames": 0,
+          "level": 1
+        },
+        {
+          "t_ms": 2405.3,
+          "media_time": 2.2,
+          "buffer_seconds": 1.809,
+          "decoded_frames": 55,
           "dropped_frames": 0,
           "level": 1
         }
       ],
       "environment": {
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/145.0.0.0 Safari/537.36",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.0.0 Safari/537.36",
         "hls_version": "1.7.4",
         "playback_rate": 1
       }

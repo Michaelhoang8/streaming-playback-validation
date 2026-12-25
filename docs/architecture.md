@@ -34,9 +34,15 @@ Session JSON is atomically replaced after origin observations and final qualific
 
 Origin `start_ms`, `end_ms` and `duration_ms` come from Python's monotonic clock relative to session creation. Duration covers origin handling and injected delay **before socket delivery**; it is not a claimed end-to-end network RTT or proof the browser consumed every response byte. hls.js `segment_loaded` events record actual received payload bytes and client fragment loading duration.
 
-Player event/sample timestamps use `performance.now()` relative to player attachment. The UI labels both clock domains separately; their absolute numbers must not be subtracted from each other. The recovery evidence joins a failed origin request to a later successful request for the same media segment index and a matching client fragment-load observation. Rendition fallback is permitted and remains visible in the exact URIs and level events.
+Player event/sample timestamps use `performance.now()` relative to player attachment. Their absolute numbers must not be subtracted from each other. The recovery evidence joins a failed origin request to a later successful request for the same media segment index and a matching client fragment-load observation. Rendition fallback is permitted and remains visible in the exact URIs and level events.
 
 Startup is attachment-to-first-`playing`. Rebuffering begins only at `waiting` **after** first playback and ends at the next `playing`; initial startup waiting is excluded. A request retry with no such interval is labelled transparent recovery, not a playback stall. Decoded frames use Chromium's `webkitDecodedFrameCount`; dropped frames use `getVideoPlaybackQuality()`. Runs use playback rate 1, a deliberate two-second buffer target and four-second maximum to expose the delayed-segment fault.
+
+## The bathtub
+
+`bath/tub.py` replays 16 recorded drives against the real piece sizes. A download uses each second's recorded speed in turn, so a piece that straddles a slow second takes as long as it would have. The film starts with the first piece and stops whenever the next arrives after the tub is empty. `bath/tub.js` is the same thing for the page, and `bath/tub.test.js` compares the two on every drive. The four ways of choosing are a fixed size, a rate rule (harmonic mean of five downloads), a buffer rule (thresholds at 8 and 16 seconds) and model predictive control over five pieces with the guess lowered by its recent error.
+
+`/tub` is served under its own content policy: scripts and styles only from the file itself, and no connections at all.
 
 ## Trust and threat model
 

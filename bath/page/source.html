@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keep the tub full</title>
+<style>
+@font-face{font-family:Chewy;src:url(data:font/woff2;base64,@@SHOW@@)}
+@font-face{font-family:DM;src:url(data:font/woff2;base64,@@TEXT@@);font-weight:100 1000}
+:root{--ink:#3a1d63;--lilac:#d9c9fa;--pink:#ffc4dc;--duck:#ffd21c;--red:#f0325c;--s0:#a78be0;--s1:#5fd0e2;--s2:#0b8fb0;--white:#fffdff}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:450 18px/1.5 DM,sans-serif;overflow-x:hidden;background:var(--lilac)}
+h1,h2{font-family:Chewy,sans-serif;font-weight:400;line-height:1;margin:0;letter-spacing:.005em}
+h1{font-size:clamp(56px,10vw,132px)}
+h2{font-size:clamp(38px,5.4vw,66px)}
+h3{font:400 28px/1.1 Chewy,sans-serif;margin:0 0 4px}
+p{margin:12px 0 0;max-width:62ch}
+a{color:inherit}
+section,header{padding:52px max(18px,calc(50vw - 580px))}
+header{padding-top:26px;padding-bottom:0}
+header p{font-size:20px}
+#scene{display:block;width:100%;height:auto;margin-top:6px;overflow:visible}
+#scene text{font-family:DM,sans-serif;font-weight:700;fill:var(--ink)}
+#say{font-family:DM;font-weight:700;font-size:19px;line-height:1.25;color:var(--ink);display:flex;align-items:center;justify-content:center;height:100%;text-align:center}
+#floor{background:repeating-conic-gradient(#fff 0 25%,#f7a9cb 0 50%) 0 0/72px 72px;padding-top:26px;padding-bottom:34px;border-top:14px solid var(--ink)}
+.mat{background:var(--white);border-radius:26px;padding:22px 26px 24px}
+.row{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:end}
+.row>div>span,label>span{display:block;font-weight:700;font-size:16px;margin-bottom:5px}
+button,select{font:700 17px DM,sans-serif;color:var(--ink);cursor:pointer}
+select{border:3px solid var(--ink);border-radius:99px;background:#fff;padding:9px 14px;max-width:100%}
+.pick{display:flex;gap:6px}
+.pick button{width:44px;height:46px;border:3px solid var(--ink);border-radius:14px;background:#fff;padding:0}
+.pick button[aria-pressed=true]{background:var(--duck)}
+#play{font:400 24px Chewy;background:var(--ink);color:#fff;border:0;border-radius:99px;padding:10px 26px 11px;min-width:128px}
+:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+#lanes{margin-top:18px;display:grid;gap:8px}
+.lane{display:grid;grid-template-columns:210px minmax(0,1fr) 190px;gap:14px;align-items:center}
+.lane canvas{width:100%;height:40px;display:block;border-radius:9px;cursor:pointer;touch-action:pan-y}
+.lane:first-child canvas{height:62px;border-radius:0}
+.lane>button{border:3px solid var(--ink);background:#fff;border-radius:99px;padding:6px 14px;text-align:left;white-space:nowrap}
+.lane>button[aria-pressed=true]{background:var(--duck)}
+.lane>b{font-size:16px;line-height:1.2}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:14px;font-size:16px;font-weight:600}
+.key i{display:inline-block;width:18px;height:18px;border-radius:5px;margin-right:7px;vertical-align:-3px}
+#how{background:#aeeaf2}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 48px;margin-top:28px}
+.ways p{margin-top:2px}
+#score{background:var(--duck)}
+#bars{display:grid;gap:16px;margin-top:26px}
+.bar{display:grid;grid-template-columns:210px minmax(0,1fr) 150px 170px;gap:16px;align-items:center;font-weight:700}
+.bar .track{height:40px;position:relative}
+.bar .track i{position:absolute;inset:0 auto 0 0;background:var(--red);border-radius:0 20px 20px 0;min-width:4px;transition:width .35s}
+.bar .track b{position:absolute;top:7px;font-size:18px;white-space:nowrap;transition:left .35s}
+.bar.top{font-size:16px}
+#use{background:var(--pink)}
+details{margin-top:26px;max-width:74ch}
+summary{font-weight:700;cursor:pointer}
+footer{padding:26px max(18px,calc(50vw - 580px));font-size:16px;background:var(--ink);color:#fff}
+footer p{margin:6px 0 0;max-width:90ch}
+@media(max-width:760px){
+ .lane{grid-template-columns:minmax(0,1fr) auto;gap:5px 10px}
+ .lane>div{grid-column:1/-1;order:3}
+ .lane>b{text-align:right}.lane:first-child{grid-template-columns:minmax(0,1fr)}.lane:first-child>b{text-align:left}
+ .ways{grid-template-columns:minmax(0,1fr)}
+ .bar{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.bar .track{grid-column:1/-1;order:-1;margin-top:26px}.bar .name{position:absolute;margin-top:-94px}
+ .bar.top{display:none}.bar{position:relative}.bar .name{top:0;margin:0}
+ .bar .u::after{content:attr(data-w)}
+ .mat{padding:18px 16px}section,header{padding-left:16px;padding-right:16px}
+}
+</style>
+<header>
+<h1>Keep the tub full</h1>
+<p>When you watch something online, the internet is the tap and watching is the plug hole. While there's water in the tub the film plays. Run it dry and it stops. So before every two seconds of film, the player has to choose: a sharp picture that fills slowly, or a blurry one that fills fast.</p>
+<svg id="scene" viewBox="0 0 1160 560" role="img" aria-label="A bathtub filled by a tap, with a rubber duck in it. Its drain runs a television."></svg>
+</header>
+<section id="floor">
+<div class="mat">
+<div class="row">
+<button id="play">Play</button>
+<label><span>Which drive</span><select id="drive"></select></label>
+<div><span>People sharing the internet</span><div class="pick" id="people"></div></div>
+</div>
+<div id="lanes"></div>
+<div class="key"><span><i style="background:var(--s0)"></i>Blurry (240p)</span><span><i style="background:var(--s1)"></i>Fine (480p)</span><span><i style="background:var(--s2)"></i>Sharp (720p)</span><span><i style="background:var(--red)"></i>Stopped</span></div>
+</div>
+</section>
+<section id="how">
+<h2>Four ways to choose</h2>
+<div class="ways">
+<div><h3>Always sharp</h3><p>Ask for the best picture every time and hope. Lovely until the car goes behind a hill.</p></div>
+<div><h3>Watch the tap</h3><p>See how fast the last five downloads came in, and take the biggest picture that would keep up. Careful, but it changes its mind a lot, even when the tub is full.</p></div>
+<div><h3>Watch the water</h3><p>Ignore the speed. Under 8 seconds in the tub, go blurry. Over 16, go sharp. Calm, but it only notices trouble once the water's already dropping.</p></div>
+<div><h3>Think five ahead</h3><p>Before each piece, try all 243 ways to pick the next five, assuming the tap is as disappointing as it's lately been, and take the plan with the best picture and the fewest stops. Then do it again for the next piece.</p></div>
+</div>
+</section>
+<section id="score">
+<h2 id="headline"></h2>
+<p id="under"></p>
+<div class="row" style="margin-top:20px"><div><span>People sharing the internet</span><div class="pick" id="people2"></div></div></div>
+<div id="bars"></div>
+</section>
+<section id="use">
+<h2>Where this gets used</h2>
+<p>Every video app makes this choice every few seconds, and so do music players, video calls and anything that downloads while you use it. The same trade turns up wherever stock runs down while a delivery is on its way: a shop shelf, a fuel tank, a bakery's flour.</p>
+<p>What a player gets wrong here is easy to see and hard to test, because the internet never misbehaves the same way twice. Replaying recorded drives fixes that: every way of choosing gets exactly the same bad luck.</p>
+<details><summary>Good to know</summary>
+<p>The internet speeds are real: 16 drives in Ireland in late 2019 and early 2020 with a phone on a 5G plan, one reading a second, nearly eight hours altogether. The film is real too. Each piece is as big as the actual file in this project, and the 24 seconds repeat until the drive is over.</p>
+<p>What's pretend is the watching. Nobody sat in the car with this film on. Sharing splits the speed evenly, which real phones only roughly do, and asking for a piece costs a tenth of a second.</p>
+<p>One person on that phone hardly ever sees a stop, whichever way they choose. That's why you can add people.</p>
+<p>"Think five ahead" has three settings, and they were picked by trying a few on eight of the drives. On the other eight, with six people, it stopped @@UNSEEN@@ times an hour. The tap way stopped @@UNSEENTAP@@.</p>
+</details>
+</section>
+<footer>
+<p>Film: Big Buck Bunny, (c) copyright 2008, Blender Foundation / www.bigbuckbunny.org, CC BY 3.0. Shown as still frames, shrunk and squeezed.</p>
+<p>Speeds: Raca, Leahy, Sreenan and Quinlan, "Beyond Throughput, The Next Generation: a 5G Dataset with Channel and Context Metrics", 2020, GPL-3.0. Only the download speed is kept.</p>
+</footer>
+<script type="module">
+const DATA = @@DATA@@;
+@@CODE@@
+</script>
+</html>

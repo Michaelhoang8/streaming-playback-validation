@@ -548,7 +548,7 @@
           "code": "probe",
           "scope": "480p/segment_002.ts",
           "passed": false,
-          "observed": "C:\\Users\\monst\\AppData\\Local\\Temp\\playback-mutation-qykgp2_7\\hls\\480p\\segment_002.ts: Invalid data found when processing input\n",
+          "observed": "/tmp/playback-mutation-qxfjrls7/hls/480p/segment_002.ts: Invalid data found when processing input\n",
           "expected": "Readable H.264/AAC segment"
         },
         {

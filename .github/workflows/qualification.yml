@@ -23,9 +23,17 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Static checks and unit regressions
         run: |
-          ruff check playbacklab scripts tests
-          ruff format --check playbacklab scripts tests
+          ruff check bath playbacklab scripts tests
+          ruff format --check bath playbacklab scripts tests
           python -m unittest discover -s tests -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: The bathtub page gives the same answers in Python and in the browser's language
+        run: |
+          python -m bath.tub
+          git diff --exit-code bath/results.json
+          node --test bath/tub.test.js
       - name: Offline package and mutation gates
         run: |
           python -m playbacklab.validate
@@ -42,5 +50,8 @@ jobs:
         if: always()
         with:
           name: playback-evidence
-          path: evidence/
+          path: |
+            evidence/
+            runtime/pictures/
+            runtime/*.mp4
           retention-days: 14

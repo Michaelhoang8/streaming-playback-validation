@@ -37,6 +37,17 @@ class LabServer(ThreadingHTTPServer):
         temporary.replace(target)
 
 
+APP_RULES = (
+    "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self' blob:; "
+    "worker-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'"
+)
+# The bathtub page is one closed file: everything it needs is inside it, and it can't fetch anything.
+PAGE_RULES = (
+    "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; "
+    "font-src data:; frame-ancestors 'none'"
+)
+
+
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
@@ -50,16 +61,13 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *_args):
         pass
 
-    def send_bytes(self, status, content, content_type="application/json"):
+    def send_bytes(self, status, content, content_type="application/json", rules=APP_RULES):
         self.send_response(status)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(content)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header(
-            "Content-Security-Policy",
-            "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'",
-        )
+        self.send_header("Content-Security-Policy", rules)
         self.end_headers()
         try:
             self.wfile.write(content)
@@ -208,8 +216,14 @@ class Handler(BaseHTTPRequestHandler):
             "/app.js": ROOT / "web" / "app.js",
             "/style.css": ROOT / "web" / "style.css",
             "/vendor/hls.min.js": ROOT / "web" / "vendor" / "hls.min.js",
+            "/fonts/Chewy.woff2": ROOT / "web" / "fonts" / "Chewy.woff2",
+            "/fonts/DMSans.woff2": ROOT / "web" / "fonts" / "DMSans.woff2",
             "/poster.jpg": ROOT / "media" / "poster.jpg",
         }
+        if path == "/tub":
+            return self.send_bytes(
+                200, (ROOT / "bath" / "index.html").read_bytes(), "text/html", PAGE_RULES
+            )
         if path in static:
             return self.file(static[path])
         self.json(404, {"error": "Unknown path"})
@@ -221,6 +235,7 @@ class Handler(BaseHTTPRequestHandler):
             ".m3u8": "application/vnd.apple.mpegurl",
             ".ts": "video/mp2t",
             ".js": "text/javascript",
+            ".woff2": "font/woff2",
         }
         content_type = (
             types.get(path.suffix)
